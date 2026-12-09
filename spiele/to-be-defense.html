@@ -1,0 +1,1768 @@
+<!doctype html>
+<html lang="de" data-theme="standard">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To Be Defense · School Games</title>
+<meta name="lernspiel:titel" content="To Be Defense">
+<meta name="lernspiel:thema" content="Forms of to be">
+<meta name="lernspiel:stufe" content="5. Schulstufe">
+<meta name="lernspiel:fach" content="Englisch (Grammatik)">
+<meta name="lernspiel:beschreibung" content="Verteidige das Archiv in zehn Wellen. Baue und verbessere deine Verteidiger mit Credits aus 30 Lückentext-, Satzbau- und Multiple-Choice-Aufgaben zu Fragen und Verneinungen mit am, is und are.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800;900&display=swap">
+<style>
+:root {
+  --color-primary-blue:#2563EB; --color-primary-yellow:#FACC15; --color-primary-green:#16A34A;
+  --color-primary-red:#DC2626; --color-primary-purple:#9333EA;
+  --color-bg-main:#FFF9F0; --color-bg-card:#FFFFFF; --color-bg-dark:#1E1B4B;
+  --color-accent-orange:#F97316; --color-accent-pink:#EC4899; --color-accent-teal:#0D9488;
+  --color-success:#22C55E; --color-error:#EF4444; --color-warning:#F59E0B; --color-info:#3B82F6;
+  --color-text-dark:#1F2937; --color-text-light:#F9FAFB; --color-border:#E5E7EB;
+  --shadow-card:4px 4px 0 #1F2937; --shadow-button:3px 3px 0 #0005; --shadow-hover:6px 6px 0 #0006;
+  --font-heading:'Fredoka One','Nunito','Comic Sans MS',sans-serif;
+  --font-body:'Nunito',system-ui,sans-serif;
+  --ink:#22243e; --muted:#55546c; --soft:#f4efff; --line:#ddd5ef;
+  --action:#5b32b4; --action-ink:#fff; --gold:#ffe082; --gold-ink:#392910;
+  --green-bg:#def6e6; --green-ink:#164c32; --red-bg:#ffebe8; --red-ink:#7b292d;
+  --map-a:#466b59; --map-b:#223c40; --route-edge:#423849; --route:#d8aa7d;
+  --logo-bg:#352365; --ease:cubic-bezier(.34,1.56,.64,1);
+}
+:root[data-theme="psychedelic"] {
+  --color-bg-main:#000000; --psycho-bg-pulse-a:#0D001A; --psycho-bg-pulse-b:#001A0D;
+  --neon-pink:#FF00FF; --neon-green:#00FF41; --neon-yellow:#FFFF00; --neon-cyan:#00FFFF;
+  --neon-orange:#FF6600; --neon-purple:#BF00FF; --neon-red:#FF0033;
+  --shadow-card:0 0 20px #FF00FF,0 0 40px #BF00FF;
+  --shadow-button:0 0 12px #00FFFF,0 0 24px #00FFFF; --shadow-hover:0 0 16px #00FFFF,0 0 24px #00FFFF;
+  --glow-soft:0 0 8px; --glow-medium:0 0 16px; --glow-hard:0 0 32px 8px;
+  --color-bg-card:#0D001A; --ink:var(--neon-cyan); --muted:var(--neon-cyan); --soft:#001A0D; --line:var(--neon-purple);
+  --action:var(--neon-cyan); --action-ink:#000; --gold:var(--neon-yellow); --gold-ink:#000;
+  --green-bg:#001A0D; --green-ink:var(--neon-green); --red-bg:#0D001A; --red-ink:var(--neon-orange);
+  --map-a:#001A0D; --map-b:#0D001A; --route-edge:var(--neon-purple); --route:#0D001A;
+  --logo-bg:#0D001A;
+}
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body {
+  margin:0; color:var(--ink); font:800 16px/1.45 var(--font-body);
+  background:radial-gradient(ellipse at 32% 4%,var(--soft),transparent 65%),var(--color-bg-main);
+}
+body::before {
+  content:""; position:fixed; z-index:-1; inset:0; opacity:.2; pointer-events:none;
+  background-image:radial-gradient(var(--muted) .8px,transparent .8px); background-size:16px 16px;
+  mask-image:linear-gradient(black,transparent 72%);
+}
+[data-theme="psychedelic"] body { animation:neon-bg 5s ease-in-out infinite alternate; }
+@keyframes neon-bg { to { background-color:var(--psycho-bg-pulse-b); } }
+button {
+  min-height:48px; min-width:48px; padding:8px 16px; color:var(--ink); font:900 1.375rem/1.12 var(--font-body);
+  cursor:pointer; background:var(--soft); border:2px solid currentColor; border-radius:16px;
+  transition:transform 150ms var(--ease),box-shadow 150ms;
+}
+button:focus-visible { outline:3px solid var(--color-accent-orange); outline-offset:3px; }
+button:disabled { cursor:default; }
+button[aria-disabled="true"] { cursor:default; }
+button:not(:disabled):active { transform:translate(2px,2px); }
+@media (hover:hover) {
+  button:not(:disabled):not([aria-disabled="true"]):hover { transform:scale(1.05); box-shadow:var(--shadow-hover); }
+}
+button.primary { background:var(--action); color:var(--action-ink); border-color:var(--ink); box-shadow:var(--shadow-button); }
+button.primary[aria-disabled="true"] { background:var(--soft); box-shadow:none; color:var(--muted); border-color:var(--line); }
+h1,h2,h3,p { margin:0; }
+h1,h2,h3 { font-family:var(--font-heading); font-weight:400; }
+main { max-width:832px; padding:24px 16px 32px; margin:auto; animation:arrive 300ms var(--ease); }
+header { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.brand { flex:1; min-width:0; }
+.brand p,.eyebrow { color:var(--muted); font-size:.8125rem; letter-spacing:.08em; text-transform:uppercase; }
+h1 { font-size:clamp(1.65rem,6vw,3rem); line-height:1.04; letter-spacing:-.03em; }
+.icon { width:48px; padding:0; border-radius:16px; box-shadow:var(--shadow-button); }
+.tools { display:flex; gap:8px; }
+.hud {
+  display:flex; align-items:center; overflow:hidden; min-height:64px;
+  border-bottom:3px solid var(--ink); border-radius:20px 20px 0 0; background:var(--color-bg-card);
+}
+.readout { flex:1; padding:8px 16px; }
+.readout + .readout { border-left:2px solid var(--line); }
+.readout strong { display:block; font-family:var(--font-heading); font-weight:400; font-size:1.375rem; line-height:1.2; }
+.readout:last-child { background:var(--gold); color:var(--gold-ink); }
+.readout:last-child .eyebrow { color:inherit; }
+.shell { border:4px solid var(--ink); border-radius:24px; box-shadow:var(--shadow-card); background:var(--color-bg-card); }
+.board-scroll { overflow-x:auto; background:var(--map-b); }
+.map-hint { display:none; color:var(--muted); padding:4px 8px; font-size:.875rem; }
+.board { position:relative; isolation:isolate; overflow:hidden; min-width:620px; }
+canvas { display:block; width:100%; aspect-ratio:800 / 464; }
+.pads { position:absolute; inset:0; pointer-events:none; }
+.pad {
+  position:absolute; translate:-50% -50%; pointer-events:auto; border-radius:50%;
+  display:grid; place-items:center; padding:0; width:48px; height:48px; line-height:1;
+  background:var(--soft); color:var(--ink); box-shadow:0 4px 0 #24243b,0 0 0 2px #24243b;
+  border:3px dashed var(--muted);
+}
+.pad[data-lane="true"] { background:var(--gold); color:var(--gold-ink); border-style:solid; font-size:1rem; }
+.pad[data-built="true"] { background:transparent; color:transparent; border-color:transparent; box-shadow:none; }
+.pad[data-built="true"]::before { content:none; }
+.pad[aria-pressed="true"] { outline:3px solid #fff; outline-offset:2px; }
+.pad:focus-visible { z-index:2; outline:3px solid var(--color-accent-orange); outline-offset:4px; }
+.pad span { position:absolute; bottom:-8px; background:var(--ink); color:var(--color-bg-card); font:900 12px/1.2 var(--font-body); padding:2px 6px; border-radius:8px; }
+.pad .hp { left:10%; bottom:auto; top:-7px; height:6px; width:80%; padding:0; border:1px solid var(--ink); background:var(--red-ink); overflow:hidden; }
+.pad .hp::before { content:""; display:block; width:var(--hp,100%); height:100%; background:var(--color-success); }
+.controls { display:grid; grid-template-columns:1fr auto; gap:8px 16px; padding:16px; align-items:center; border-top:3px solid var(--ink); }
+.controls button { grid-column:2; grid-row:1 / span 2; }
+#mission { font-family:var(--font-heading); font-size:1.375rem; font-weight:400; line-height:1.2; }
+#preview { color:var(--muted); line-height:1.3; }
+.workbench { display:grid; gap:8px; padding:16px; border-top:2px solid var(--line); border-radius:0 0 20px 20px; }
+.workbench h2 { font-size:1.375rem; }
+.choices { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.choices button { text-align:left; padding:12px; }
+.choices button small { display:block; margin-top:4px; font-size:.875rem; line-height:1.25; color:var(--muted); }
+.choices button[aria-disabled="true"] { border-color:var(--line); }
+.choices button.sell { background:var(--red-bg); color:var(--red-ink); }
+#shopStatus { color:var(--muted); }
+#shopStatus:empty { display:none; }
+.price { display:inline-block; background:var(--gold); color:var(--gold-ink); border-radius:8px; padding:2px 6px; font-size:.875rem; vertical-align:2px; }
+footer { margin-top:16px; display:grid; gap:4px; }
+.footer-label { display:flex; align-items:center; justify-content:space-between; color:var(--muted); font-size:.875rem; }
+progress { appearance:none; width:100%; height:12px; border:2px solid var(--ink); border-radius:999px; overflow:hidden; background:var(--soft); }
+progress::-webkit-progress-bar { background:var(--soft); }
+progress::-webkit-progress-value { background:var(--action); }
+progress::-moz-progress-bar { background:var(--action); }
+dialog {
+  width:min(600px,calc(100% - 32px)); max-height:calc(100% - 24px); padding:24px;
+  overflow:auto; color:var(--ink); background:var(--color-bg-card);
+  border:4px solid var(--ink); border-radius:24px; box-shadow:var(--shadow-card);
+}
+dialog::backdrop { background:#15142acc; }
+dialog[open] { animation:arrive 250ms var(--ease); }
+dialog h2 { margin:4px 0 8px; font-size:clamp(1.65rem,6vw,2.25rem); }
+.quiz-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+#prompt { font-size:1.25rem; padding:8px 0 12px; }
+#quizHint { color:var(--muted); }
+.answer-form { display:grid; gap:8px; }
+.answer-form input {
+  width:100%; min-height:48px; padding:8px 16px; font:inherit; font-size:1.25rem;
+  color:var(--ink); background:var(--color-bg-card); border:2px solid var(--ink); border-radius:16px;
+}
+.answer-form input:focus-visible { outline:3px solid var(--color-accent-orange); outline-offset:3px; }
+.word-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-height:60px; padding:6px; border-radius:16px; }
+.word-row button { padding:8px; font-size:1.125rem; }
+#wordSentence { border:2px dashed var(--muted); background:var(--soft); }
+#wordSentence:empty::before { content:"Dein Satz"; padding:4px 8px; color:var(--muted); }
+.word-row + .word-row { margin-top:4px; }
+#quizSubmit { justify-self:start; }
+#solutionLine { display:block; margin-top:4px; }
+.options { display:grid; gap:8px; }
+.options button { text-align:left; background:var(--color-bg-card); border-color:var(--line); }
+.options .correct { background:var(--green-bg); color:var(--green-ink); border-color:currentColor; }
+.options .wrong { background:var(--red-bg); color:var(--red-ink); border-color:currentColor; }
+#feedback { margin:12px 0; border-radius:16px; padding:12px; }
+#feedback[data-correct="true"] { color:var(--green-ink); background:var(--green-bg); }
+#feedback[data-correct="false"] { color:var(--red-ink); background:var(--red-bg); }
+#results button, #restartConfirm button { margin-top:16px; }
+#effects { position:fixed; z-index:5; inset:0; pointer-events:none; }
+#quizEffects,#resultEffects { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.confetti { position:absolute; width:8px; height:12px; border-radius:2px; animation:confetti 1.2s ease-out both; }
+.float { position:absolute; color:var(--gold-ink); background:var(--gold); border-radius:8px; padding:2px 6px; animation:float 600ms ease-out both; }
+.bounce { animation:bounce 180ms var(--ease); }
+.shake { animation:shake 200ms ease-out; }
+.glow { animation:level-glow 600ms var(--ease); }
+[data-theme="psychedelic"] .shell { animation:warp 300ms var(--ease); }
+.splash {
+  position:fixed; inset:0; z-index:8; display:grid; place-content:center; text-align:center;
+  gap:8px; color:#e4caff; pointer-events:none; background:var(--color-bg-dark); font:36px var(--font-heading);
+  animation:splash 1s both;
+}
+.splash img { margin:auto; }
+[data-theme="psychedelic"] .splash { color:var(--neon-cyan); text-shadow:var(--glow-medium) var(--neon-pink); }
+@keyframes splash { 72% {opacity:1} 100% {opacity:0;visibility:hidden} }
+@keyframes arrive { from {opacity:0;transform:translateY(16px)} }
+@keyframes warp { from {transform:scale(.97);filter:hue-rotate(70deg)} }
+@keyframes bounce { 40% {transform:scale(1.1,.92)} }
+@keyframes shake { 15%,45%,75% {transform:translateX(-5px)} 30%,60%,90% {transform:translateX(5px)} }
+@keyframes confetti { 0% {transform:translate(0,0)} 55% {transform:translate(var(--x),var(--y)) rotate(var(--turn));opacity:1}
+  100% {transform:translate(calc(var(--x) * 1.4),calc(var(--y) + 145px)) rotate(calc(var(--turn) * 2));opacity:0} }
+@keyframes float { to { transform:translateY(-28px);opacity:0 } }
+@keyframes level-glow { 35% { transform:scale(1.035);box-shadow:0 0 20px var(--action) } }
+@media(max-width:600px) {
+  main { padding:16px 12px 24px; }
+  header,.tools { gap:8px; }
+  .readout { padding:8px; }
+  .controls { grid-template-columns:1fr; }
+  .controls button { grid-column:auto; grid-row:auto; margin:4px 0 0; }
+  .choices { grid-template-columns:1fr; }
+  .pad { border-width:2px; background:transparent; color:transparent; box-shadow:none; border-color:transparent; }
+  .pad::before { content:"+"; display:grid; place-items:center; width:30px; height:30px; border-radius:50%;
+    background:var(--soft); color:var(--ink); border:2px dashed var(--muted); position:absolute; }
+  .pad[data-lane="true"]:not([data-built="true"]) { background:transparent; color:transparent; }
+  .pad[data-lane="true"]:not([data-built="true"])::before { content:"⚑"; border-style:solid; background:var(--gold); color:var(--gold-ink); }
+  .pad span { bottom:0; }
+  .pad[aria-pressed="true"] { outline-offset:-7px; }
+  .eyebrow { letter-spacing:.025em; }
+}
+@media(max-width:660px) {
+  .map-hint { display:block; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  .splash { display:none; }
+}
+</style>
+</head>
+<body>
+<div class="splash" aria-hidden="true"><span>🎓</span><span>School Games</span></div>
+<main>
+<header>
+  <button class="icon" id="back" aria-label="Zurück oder neu starten" title="Zurück oder neu starten">←</button>
+  <div class="brand"><p>5. Schulstufe · Standard (A1)</p><h1>To Be Defense</h1></div>
+  <div class="tools">
+    <button class="icon" id="sound" aria-label="Ton" aria-pressed="true" title="Ton">♪</button>
+    <button class="icon" id="theme" aria-label="Psychedelic Mode" aria-pressed="false" title="Psychedelic Mode">🌈</button>
+  </div>
+</header>
+<section class="shell" aria-label="Archiv verteidigen">
+  <div class="hud">
+    <div class="readout"><span class="eyebrow">Welle</span><strong id="waveReadout">1 / 10</strong></div>
+    <div class="readout"><span class="eyebrow">Herzen</span><strong id="livesReadout">♥ 12</strong></div>
+    <div class="readout"><span class="eyebrow">Credits</span><strong id="creditReadout">120</strong></div>
+  </div>
+  <div class="board-scroll">
+    <div class="board">
+      <canvas id="field" aria-label="Pfad vom Portal links zum Archiv rechts"></canvas>
+      <div id="pads" class="pads" role="group" aria-label="Bauplätze und Stellungen"></div>
+    </div>
+  </div>
+  <p class="map-hint">Karte seitlich wischen, um alle Stellungen zu sehen.</p>
+  <div class="controls">
+    <p id="mission" role="status">Bereit zum Bauen</p>
+    <p id="preview"></p>
+    <button class="primary" id="waveButton">Welle 1 starten</button>
+  </div>
+  <div class="workbench" id="workbench">
+    <h2 id="buildHeading">Türme bauen</h2>
+    <p id="buildHelp">Plus für Geschütze, Fahne für Soldaten und Golems.</p>
+    <div class="choices" id="buildChoices" hidden></div>
+    <p id="shopStatus" role="status"></p>
+  </div>
+</section>
+<footer>
+  <div class="footer-label"><span>Partiefortschritt</span><span id="progressLabel">0 / 10 Wellen</span></div>
+  <progress id="progress" value="0" max="10" aria-label="Abgeschlossene Wellen"></progress>
+</footer>
+</main>
+<dialog id="quiz" aria-labelledby="quizTitle">
+  <div id="quizEffects" aria-hidden="true"></div>
+  <div class="quiz-head"><p class="eyebrow" id="quizStep"></p><span class="price" id="quizCredits"></span></div>
+  <h2 id="quizTitle" tabindex="-1"></h2>
+  <p id="quizHint"></p>
+  <p id="prompt" lang="en"></p>
+  <div class="options" id="answers"></div>
+  <form class="answer-form" id="answerForm" hidden>
+    <input id="gapInput" type="text" lang="en" aria-label="Fehlendes Wort" aria-describedby="prompt"
+      placeholder="Fehlendes Wort" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24">
+    <div id="orderInput" hidden>
+      <div id="wordSentence" class="word-row" role="group" aria-label="Dein Satz" lang="en"></div>
+      <div id="wordBank" class="word-row" role="group" aria-label="Verfügbare Wörter" lang="en"></div>
+    </div>
+    <button class="primary" id="quizSubmit" type="submit">Antwort prüfen</button>
+  </form>
+  <p id="feedback" aria-live="polite" hidden></p>
+  <button class="primary" id="nextQuestion" hidden>Nächste Frage</button>
+</dialog>
+<dialog id="results" aria-labelledby="resultTitle">
+  <div id="resultEffects" aria-hidden="true"></div>
+  <p class="eyebrow">Partie beendet</p>
+  <h2 id="resultTitle"></h2>
+  <p id="resultStats"></p>
+  <button class="primary" id="replay">Neu starten</button>
+</dialog>
+<dialog id="restartConfirm" aria-labelledby="restartTitle">
+  <h2 id="restartTitle">Partie neu starten?</h2>
+  <p>Deine bisherige Partie geht dabei verloren.</p>
+  <button id="keepPlaying" autofocus>Weiterspielen</button>
+  <button class="primary" id="restart">Neu starten</button>
+</dialog>
+<div id="effects" aria-hidden="true"></div>
+<script>
+'use strict';
+
+// Grammatikaufgaben austauschen: drei Einträge je Welle, solution enthält die Musterlösung.
+const QUESTIONS = [
+  {
+    "format": "gap",
+    "type": "question",
+    "question": "___ you ready?",
+    "solution": "Are",
+    "explanation": "Bei you steht are. Für die Frage rückt es nach vorne."
+  },
+  {
+    "format": "order",
+    "type": "negative",
+    "question": "I am cold.",
+    "solution": "I am not cold.",
+    "explanation": "Bei I steht am. Das not kommt danach."
+  },
+  {
+    "format": "choice",
+    "type": "question",
+    "question": "She is at school.",
+    "solution": "Is she at school?",
+    "explanation": "Bei she steht is. In der Frage kommt is zuerst.",
+    "options": [
+      "Is she at school?",
+      "Are she at school?",
+      "She is at school?"
+    ]
+  },
+  {
+    "format": "gap",
+    "type": "negative",
+    "question": "We are ___ late.",
+    "solution": "not",
+    "explanation": "Bei to be steht not für die Verneinung direkt hinter are."
+  },
+  {
+    "format": "order",
+    "type": "question",
+    "question": "They are in the park.",
+    "solution": "Are they in the park?",
+    "explanation": "Bei they steht are. Für die Frage rückt es nach vorne."
+  },
+  {
+    "format": "choice",
+    "type": "negative",
+    "question": "He is tired.",
+    "solution": "He is not tired.",
+    "explanation": "Bei he steht is. Die lange Verneinung lautet is not.",
+    "options": [
+      "He not is tired.",
+      "He is not tired.",
+      "He are not tired."
+    ]
+  },
+  {
+    "format": "gap",
+    "type": "question",
+    "question": "___ it cold outside?",
+    "solution": "Is",
+    "explanation": "It gehört zu is. In der Frage steht das Verb vorne."
+  },
+  {
+    "format": "order",
+    "type": "negative",
+    "question": "You are late.",
+    "solution": "You are not late.",
+    "explanation": "Das not steht direkt nach are."
+  },
+  {
+    "format": "choice",
+    "type": "question",
+    "question": "We are in Vienna.",
+    "solution": "Are we in Vienna?",
+    "explanation": "Für die Frage steht are vor we.",
+    "options": [
+      "We are in Vienna?",
+      "Is we in Vienna?",
+      "Are we in Vienna?"
+    ]
+  },
+  {
+    "format": "gap",
+    "type": "negative",
+    "question": "She ___ not hungry.",
+    "solution": "is",
+    "explanation": "Nach she kommt is und dann not."
+  },
+  {
+    "format": "order",
+    "type": "question",
+    "question": "He is on the bus.",
+    "solution": "Is he on the bus?",
+    "explanation": "Stell is vor he, um die Frage zu bilden."
+  },
+  {
+    "format": "choice",
+    "type": "negative",
+    "question": "I am in the classroom.",
+    "solution": "I am not in the classroom.",
+    "explanation": "Die Verneinung beginnt mit I am not.",
+    "options": [
+      "I am not in the classroom.",
+      "I not am in the classroom.",
+      "I is not in the classroom."
+    ]
+  },
+  {
+    "format": "gap",
+    "type": "question",
+    "question": "___ I early?",
+    "solution": "Am",
+    "explanation": "In der Frage steht am vor I."
+  },
+  {
+    "format": "order",
+    "type": "negative",
+    "question": "They are at the station.",
+    "solution": "They are not at the station.",
+    "explanation": "They gehört zu are. Das not folgt direkt danach."
+  },
+  {
+    "format": "choice",
+    "type": "question",
+    "question": "The books are on the table.",
+    "solution": "Are the books on the table?",
+    "explanation": "The books ist Mehrzahl. Are steht vor the books.",
+    "options": [
+      "Is the books on the table?",
+      "Are the books on the table?",
+      "Are on the table the books?"
+    ]
+  },
+  {
+    "format": "gap",
+    "type": "negative",
+    "question": "The dog ___ not in the garden.",
+    "solution": "is",
+    "explanation": "The dog ist Einzahl. Die Verneinung lautet is not."
+  },
+  {
+    "format": "order",
+    "type": "question",
+    "question": "Mia and Leo are at home.",
+    "solution": "Are Mia and Leo at home?",
+    "explanation": "Mia and Leo sind zwei Personen. Die Frage beginnt mit Are."
+  },
+  {
+    "format": "choice",
+    "type": "negative",
+    "question": "My friends are here.",
+    "solution": "My friends are not here.",
+    "explanation": "My friends ist Mehrzahl. Auf are folgt not.",
+    "options": [
+      "My friends is not here.",
+      "My friends not are here.",
+      "My friends are not here."
+    ]
+  },
+  {
+    "format": "gap",
+    "type": "question",
+    "question": "Why ___ the windows open?",
+    "solution": "are",
+    "explanation": "Windows ist Mehrzahl. Are steht nach dem Fragewort why."
+  },
+  {
+    "format": "order",
+    "type": "negative",
+    "question": "Our teacher is in the music room.",
+    "solution": "Our teacher is not in the music room.",
+    "explanation": "Our teacher ist Einzahl. Stell not direkt hinter is."
+  },
+  {
+    "format": "choice",
+    "type": "question",
+    "question": "The new bike is in the hall.",
+    "solution": "Is the new bike in the hall?",
+    "explanation": "Is steht am Anfang. The new bike bleibt zusammen.",
+    "options": [
+      "Is the new bike in the hall?",
+      "Are the new bike in the hall?",
+      "The new bike is in the hall?"
+    ]
+  },
+  {
+    "format": "gap",
+    "type": "negative",
+    "question": "The two doors ___ not open.",
+    "solution": "are",
+    "explanation": "Doors ist Mehrzahl. Hier passt are not."
+  },
+  {
+    "format": "order",
+    "type": "question",
+    "question": "The small red bag is under the chair.",
+    "solution": "Is the small red bag under the chair?",
+    "explanation": "Is steht vorne. The small red bag bleibt zusammen."
+  },
+  {
+    "format": "choice",
+    "type": "negative",
+    "question": "The children are near the museum.",
+    "solution": "The children are not near the museum.",
+    "explanation": "Children bedeutet Kinder und ist Mehrzahl. Darum heißt es are not.",
+    "options": [
+      "The children is not near the museum.",
+      "The children are not near the museum.",
+      "The children not are near the museum."
+    ]
+  },
+  {
+    "format": "gap",
+    "type": "question",
+    "question": "Where ___ your English book?",
+    "solution": "is",
+    "explanation": "Your English book ist Einzahl. Is steht direkt nach where."
+  },
+  {
+    "format": "order",
+    "type": "negative",
+    "question": "The keys are on the kitchen table.",
+    "solution": "The keys are not on the kitchen table.",
+    "explanation": "Die Verneinung beginnt mit The keys are not."
+  },
+  {
+    "format": "choice",
+    "type": "question",
+    "question": "The blue and green pencils are in your bag.",
+    "solution": "Are the blue and green pencils in your bag?",
+    "explanation": "Pencils ist Mehrzahl. Deshalb beginnt die Frage mit Are.",
+    "options": [
+      "Is the blue and green pencils in your bag?",
+      "Are in your bag the blue and green pencils?",
+      "Are the blue and green pencils in your bag?"
+    ]
+  },
+  {
+    "format": "gap",
+    "type": "negative",
+    "question": "My brother and I ___ not at the station.",
+    "solution": "are",
+    "explanation": "My brother and I bedeutet wir. Bei we steht are."
+  },
+  {
+    "format": "order",
+    "type": "question",
+    "question": "The two girls are in front of the shop.",
+    "solution": "Are the two girls in front of the shop?",
+    "explanation": "Stell are vor the two girls. In front of gehört zusammen."
+  },
+  {
+    "format": "choice",
+    "type": "negative",
+    "question": "Anna and her brother are in the same class.",
+    "solution": "Anna and her brother are not in the same class.",
+    "explanation": "Anna and her brother sind zwei Personen. Not kommt hinter are.",
+    "options": [
+      "Anna and her brother are not in the same class.",
+      "Anna and her brother is not in the same class.",
+      "Anna and her brother not are in the same class."
+    ]
+  }
+];
+const WIDTH = 800;
+const HEIGHT = 464;
+const PATH = [[-18,126],[202,126],[202,335],[394,335],[394,102],[593,102],[593,322],[818,322]];
+const PADS = [
+  [126,205],[285,233],[478,222],[674,241],[312,95],[505,358],[711,398],[108,346],
+  [62,208],[305,162],[527,169],[668,143],[430,410],
+  [93,126,'lane'],[202,270,'lane'],[322,335,'lane'],[394,165,'lane'],[593,245,'lane']
+];
+const FIRST_LANE_PAD = PADS.findIndex(pad => pad[2]);
+const SEGMENTS = PATH.slice(1).map(([x,y], index) => {
+  const [startX,startY] = PATH[index];
+  return {x:startX, y:startY, dx:x-startX, dy:y-startY, length:Math.hypot(x-startX,y-startY)};
+});
+const PATH_LENGTH = SEGMENTS.reduce((sum, segment) => sum + segment.length, 0);
+const QUESTIONS_PER_WAVE = 3;
+const BOUNTY = 2;
+const SELL_RATE = .7;
+const REWARD = {correct:28, wrong:8};
+const TOWERS = {
+  smg: {label:'Maschinenpistole', role:'Vollautomatisch · schnelle Einzeltreffer', effect:'rapid', tiers:[
+    {cost:52, damage:6, range:123, reload:.23, hp:106},
+    {cost:53, damage:11, range:136, reload:.20, hp:152},
+    {cost:80, damage:18, range:149, reload:.17, hp:216}
+  ]},
+  laser: {label:'Laser', role:'Präziser Strahl · durchdringt Panzerung', effect:'beam', tiers:[
+    {cost:74, damage:24, range:148, reload:.77, hp:104},
+    {cost:60, damage:41, range:167, reload:.69, hp:155},
+    {cost:86, damage:70, range:186, reload:.62, hp:224}
+  ]},
+  rocket: {label:'Raketenwerfer', role:'Lenkraketen · großer Explosionsradius', effect:'rocket', tiers:[
+    {cost:86, damage:38, range:129, reload:1.48, hp:120, splash:54},
+    {cost:66, damage:49, range:146, reload:1.38, hp:174, splash:63},
+    {cost:95, damage:84, range:163, reload:1.22, hp:248, splash:74}
+  ]},
+  ember: {label:'Brandwerfer', role:'Wurfgeschosse · Feuer schadet nachrückenden Gegnern', effect:'ember', tiers:[
+    {cost:82, damage:14, range:117, reload:1.65, hp:110, splash:39, burn:19, duration:3.1},
+    {cost:64, damage:25, range:134, reload:1.45, hp:160, splash:47, burn:28, duration:3.7},
+    {cost:93, damage:42, range:151, reload:1.28, hp:226, splash:54, burn:43, duration:4.3}
+  ]},
+  soldier: {label:'Soldat', role:'Wache auf dem Weg · schnell und günstig', effect:'rapid', lane:true, tiers:[
+    {cost:38, damage:6, range:89, reload:.31, hp:76},
+    {cost:42, damage:11, range:104, reload:.27, hp:116},
+    {cost:63, damage:18, range:119, reload:.23, hp:166}
+  ]},
+  golem: {label:'Golem', role:'Robuste Wegwache · schwere Energiestöße', effect:'orb', lane:true, tiers:[
+    {cost:116, damage:42, range:98, reload:.88, hp:275, splash:38},
+    {cost:80, damage:60, range:114, reload:.79, hp:385, splash:47},
+    {cost:108, damage:97, range:129, reload:.7, hp:525, splash:58}
+  ]}
+};
+const ENEMIES = {
+  dash:{label:'Flitzer', hp:27, speed:146, size:13, glow:'#ffe5c0', hearts:1},
+  blob:{label:'Fußtruppen', hp:38, speed:97, size:16, glow:'#e6cbff', hearts:1},
+  brute:{label:'Riesen', hp:85, speed:76, size:22, glow:'#d5ffe7', hearts:1},
+  crawler:{label:'Kettenfahrzeuge', hp:105, speed:68, size:21, glow:'#fbd1e7', hearts:1, armor:.24, gun:{damage:7, range:108, reload:1.5}},
+  tank:{label:'Schwere Panzer', hp:151, speed:61, size:26, glow:'#ffebbc', hearts:2, armor:.34, gun:{damage:11, range:118, reload:1.75}},
+  boss:{label:'Tintenkönige', hp:221, speed:54, size:32, glow:'#ffe1f2', hearts:3}
+};
+const WAVES = [
+  {growth:1, groups:[['blob',8,.89]]},
+  {growth:1.27, groups:[['blob',9,.77],['dash',4,.54]]},
+  {growth:1.58, groups:[['dash',8,.45],['blob',7,.61],['brute',2,.95]]},
+  {growth:1.91, groups:[['crawler',2,1.35],['brute',4,1.05],['blob',9,.58],['dash',5,.48]]},
+  {growth:2.24, groups:[['blob',10,.54],['brute',5,.81],['crawler',3,1.15],['dash',7,.46]]},
+  {growth:2.58, groups:[['dash',9,.42],['brute',7,.66],['crawler',4,.98],['blob',8,.48],['boss',1,1.2]]},
+  {growth:2.89, speed:1.03, groups:[['tank',2,1.35],['blob',10,.44],['brute',6,.66],['dash',11,.36],['crawler',4,.98],['boss',1,1.2]]},
+  {growth:3.20, speed:1.06, groups:[['dash',13,.37],['blob',10,.41],['brute',7,.59],['crawler',4,.85],['tank',3,1.25],['boss',1,1.1]]},
+  {growth:3.52, speed:1.09, groups:[['brute',8,.54],['dash',14,.34],['blob',9,.39],['crawler',5,.85],['tank',3,1.1],['boss',2,1.1]]},
+  {growth:3.85, speed:1.12, groups:[['dash',16,.32],['brute',10,.50],['blob',8,.35],['crawler',5,.81],['tank',4,1.04],['boss',2,1.05]]}
+].map(wave => {
+  const queue = [];
+  let time = .25;
+  for (const [type, count, gap] of wave.groups) {
+    for (let i=0; i<count; i++) {
+      queue.push({type, time});
+      time += gap;
+    }
+  }
+  return {...wave, queue, preview:wave.groups.map(([type,count]) => count+' '+ENEMIES[type].label).join(' · ')};
+});
+
+const $ = id => document.getElementById(id);
+const field = $('field');
+const ctx = field.getContext('2d');
+const terrain = document.createElement('canvas');
+const ground = terrain.getContext('2d');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const loadout = [];
+const enemies = [];
+const shots = [];
+const projectiles = [];
+const blasts = [];
+const fireZones = [];
+const particles = Array.from({length:80}, () => ({life:0}));
+let game, chosen, muted = false, audio, palette, pixelScale = 1, last = performance.now();
+let nextBlastSound = 0;
+let wordBank = [];
+let sentence = [];
+
+function reset() {
+  game = {phase:'build', wave:0, credits:120, lives:12, completed:0, correct:0, answered:0,
+    quizIndex:0, locked:false, spawned:0, elapsed:0, speed:1};
+  chosen = null;
+  loadout.length = PADS.length;
+  loadout.fill(null);
+  enemies.length = 0;
+  shots.length = 0;
+  clearCombatEffects();
+  for (const particle of particles) particle.life = 0;
+  $('effects').replaceChildren();
+  $('shopStatus').textContent = '';
+  nextBlastSound = 0;
+  updateUI();
+}
+function clearCombatEffects() {
+  projectiles.length = 0;
+  blasts.length = 0;
+  fireZones.length = 0;
+}
+function updateHUD() {
+  $('waveReadout').textContent = (game.wave+1)+' / '+WAVES.length;
+  $('livesReadout').textContent = '♥ '+game.lives;
+  $('creditReadout').textContent = game.credits;
+  $('progress').value = game.completed;
+  $('progressLabel').textContent = game.completed+' / '+WAVES.length+' Wellen';
+}
+function updateUI() {
+  updateHUD();
+  const building = game.phase === 'build';
+  const fighting = game.phase === 'wave';
+  const hasTower = loadout.some(Boolean);
+  $('mission').textContent = building ? (hasTower ? 'Bauphase' : 'Bereit zum Bauen') : fighting ? 'Das Archiv wird verteidigt!' : 'Quizpause';
+  $('preview').textContent = WAVES[game.wave].preview;
+  $('waveButton').textContent = fighting ? 'Tempo '+game.speed+'×' : 'Welle '+(game.wave+1)+' starten';
+  $('waveButton').hidden = !building && !fighting;
+  $('waveButton').setAttribute('aria-disabled', String(building && !hasTower));
+  $('workbench').hidden = !canManageTowers();
+  updatePads();
+  if (canManageTowers()) updateShop();
+}
+function canManageTowers() {
+  return game.phase === 'build' || game.phase === 'wave';
+}
+const padButtons = PADS.map(([x,y,lane], index) => {
+  const button = document.createElement('button');
+  button.className = 'pad';
+  button.dataset.lane = String(Boolean(lane));
+  button.style.left = 100*x/WIDTH + '%';
+  button.style.top = 100*y/HEIGHT + '%';
+  button.addEventListener('click', event => {
+    if (!canManageTowers()) return;
+    chosen = index;
+    $('shopStatus').textContent = '';
+    updatePads();
+    updateShop();
+    if (event.detail === 0) $('buildChoices').querySelector('button')?.focus();
+    else if (matchMedia('(max-width: 600px)').matches) $('workbench').scrollIntoView({block:'nearest'});
+  });
+  $('pads').append(button);
+  return button;
+});
+function updatePads() {
+  padButtons.forEach((button,index) => updatePad(index,button));
+}
+function placementLabel(index) {
+  return PADS[index][2] ? 'Wegstellung '+(index-FIRST_LANE_PAD+1) : 'Bauplatz '+(index+1);
+}
+function updatePad(index,button = padButtons[index]) {
+  const tower = loadout[index];
+  const type = tower && TOWERS[tower.type];
+  button.disabled = !canManageTowers();
+  button.setAttribute('aria-pressed',String(index === chosen));
+  button.dataset.built = String(Boolean(tower));
+  button.setAttribute('aria-label',placementLabel(index)+(tower ? ', '+type.label+' Stufe '+(tower.tier+1) : ', frei'));
+  button.textContent = PADS[index][2] ? '⚑' : '+';
+  if (!tower) return;
+  const badge = document.createElement('span');
+  badge.textContent = tower.tier+1;
+  badge.setAttribute('aria-hidden','true');
+  const hp = document.createElement('span');
+  hp.className = 'hp';
+  hp.setAttribute('aria-hidden','true');
+  button.append(hp,badge);
+  updateHealth(index);
+}
+function updateHealth(index) {
+  const tower = loadout[index];
+  const max = TOWERS[tower.type].tiers[tower.tier].hp;
+  const health = padButtons[index].querySelector('.hp');
+  health.hidden = tower.hp >= max;
+  health.style.setProperty('--hp', 100*tower.hp/max + '%');
+  if (index === chosen) {
+    const hpText = $('buildHelp').querySelector('[data-health]');
+    if (hpText) hpText.textContent = Math.ceil(tower.hp)+'/'+max+' LP';
+  }
+}
+function shopButton(label, detail, amount, action, selling = false) {
+  const button = document.createElement('button');
+  const price = document.createElement('span');
+  const description = document.createElement('small');
+  price.className = 'price';
+  price.textContent = (selling ? '+' : '')+amount+' Credits';
+  description.textContent = detail;
+  button.append(label+' ',price,description);
+  if (selling) button.classList.add('sell');
+  else {
+    button.dataset.cost = amount;
+    button.setAttribute('aria-disabled',String(game.credits < amount));
+  }
+  button.addEventListener('click', action);
+  return button;
+}
+function updateAffordability() {
+  for (const button of $('buildChoices').querySelectorAll('[data-cost]')) {
+    const disabled = String(game.credits < Number(button.dataset.cost));
+    if (button.getAttribute('aria-disabled') !== disabled) button.setAttribute('aria-disabled',disabled);
+  }
+}
+function updateShop() {
+  const choices = $('buildChoices');
+  choices.replaceChildren();
+  choices.hidden = true;
+  if (chosen === null) {
+    $('buildHeading').textContent = 'Verteidigung aufstellen';
+    $('buildHelp').textContent = 'Plus für Geschütze, Fahne für Soldaten und Golems. Fahrzeuge können zurückschießen.';
+    return;
+  }
+  const tower = loadout[chosen];
+  if (!tower) {
+    const lane = Boolean(PADS[chosen][2]);
+    $('buildHeading').textContent = placementLabel(chosen);
+    $('buildHelp').textContent = lane ? 'Setze eine Wache direkt auf den Weg.' : 'Wähle ein Geschütz für diesen Bauplatz.';
+    for (const [key,type] of Object.entries(TOWERS)) {
+      if (Boolean(type.lane) !== lane) continue;
+      choices.append(shopButton(type.label,type.role,type.tiers[0].cost,() => buy(key)));
+    }
+  } else {
+    const type = TOWERS[tower.type];
+    const current = type.tiers[tower.tier];
+    const next = type.tiers[tower.tier+1];
+    $('buildHeading').textContent = type.label+' · Stufe '+(tower.tier+1);
+    const health = document.createElement('span');
+    health.dataset.health = '';
+    $('buildHelp').textContent = current.damage+' Schaden · '+current.range+' Reichweite · ';
+    health.textContent = Math.ceil(tower.hp)+'/'+current.hp+' LP';
+    $('buildHelp').append(health);
+    if (!next) $('buildHelp').append(' · Maximalstufe');
+    if (next) choices.append(shopButton('Upgrade auf Stufe '+(tower.tier+2),
+      current.damage+' → '+next.damage+' Schaden · '+current.range+' → '+next.range+' Reichweite',
+      next.cost,() => buy(tower.type)));
+    choices.append(shopButton('Verkaufen','70 % der Bau- und Upgrade-Kosten zurück.',
+      sellValue(tower),sell,true));
+  }
+  choices.hidden = !choices.childElementCount;
+}
+function buy(type) {
+  if (!canManageTowers() || chosen === null) return;
+  const tower = loadout[chosen];
+  if (Boolean(TOWERS[type].lane) !== Boolean(PADS[chosen][2])) return;
+  if (tower && tower.type !== type) return;
+  const tier = tower ? tower.tier+1 : 0;
+  const stats = TOWERS[type].tiers[tier];
+  if (!stats || game.credits < stats.cost) {
+    $('shopStatus').textContent = 'Für diesen Kauf fehlen Credits.';
+    return;
+  }
+  game.credits -= stats.cost;
+  // Ein Upgrade bewahrt den laufenden Schusszyklus. Neubauten im Kampf laden zuerst.
+  const cooldown = tower?.cooldown ?? (game.phase === 'wave' ? stats.reload : 0);
+  const hp = tower ? tower.hp*stats.hp/TOWERS[type].tiers[tower.tier].hp : stats.hp;
+  loadout[chosen] = {type,tier,cooldown,hp,aim:-Math.PI/2};
+  burst(PADS[chosen][0],PADS[chosen][1],tier ? 16 : 8,palette.gold);
+  sound(tier ? 'level' : 'click');
+  updateUI();
+  $('shopStatus').textContent = tier ? 'Stufe '+(tier+1)+' erreicht!' : TOWERS[type].label+' aufgestellt!';
+  padButtons[chosen].focus({preventScroll:true});
+}
+function sellValue(tower) {
+  const invested = TOWERS[tower.type].tiers.slice(0,tower.tier+1).reduce((sum,tier) => sum+tier.cost,0);
+  return Math.floor(invested*SELL_RATE);
+}
+function sell() {
+  if (!canManageTowers() || chosen === null || !loadout[chosen]) return;
+  const refund = sellValue(loadout[chosen]);
+  loadout[chosen] = null;
+  game.credits += refund;
+  sound('click');
+  updateUI();
+  $('shopStatus').textContent = '+'+refund+' Credits. Der Bauplatz ist wieder frei.';
+  padButtons[chosen].focus({preventScroll:true});
+}
+function startWave() {
+  if (game.phase !== 'build' || !loadout.some(Boolean)) return;
+  game.phase = 'wave';
+  game.elapsed = 0;
+  game.spawned = 0;
+  $('shopStatus').textContent = '';
+  for (const tower of loadout) {
+    if (!tower) continue;
+    tower.cooldown = 0;
+    tower.hp = TOWERS[tower.type].tiers[tower.tier].hp;
+  }
+  updateUI();
+}
+$('waveButton').addEventListener('click', () => {
+  if (game.phase === 'wave') {
+    game.speed = game.speed === 1 ? 2 : 1;
+    updateUI();
+  } else if (loadout.some(Boolean)) {
+    startWave();
+  } else {
+    $('mission').textContent = 'Stelle zuerst eine Verteidigung auf.';
+    padButtons[0].focus();
+  }
+});
+function pointOnPath(progress) {
+  for (const segment of SEGMENTS) {
+    if (progress <= segment.length) {
+      const portion = progress/segment.length;
+      return [segment.x+segment.dx*portion, segment.y+segment.dy*portion];
+    }
+    progress -= segment.length;
+  }
+  return PATH[PATH.length-1];
+}
+function spawn(entry, wave) {
+  const info = ENEMIES[entry.type];
+  const hp = Math.round(info.hp*wave.growth);
+  enemies.push({
+    type:entry.type, hp, maxHP:hp, speed:info.speed*(wave.speed ?? 1), progress:0,
+    x:PATH[0][0], y:PATH[0][1], flash:0, facing:0, aim:0, cooldown:.65
+  });
+}
+function distanceSquared(x,y,tx,ty) {
+  return (tx-x)**2+(ty-y)**2;
+}
+function firstInRange(x,y,range) {
+  let first = null;
+  for (const foe of enemies) {
+    if (foe.hp <= 0 || (first && foe.progress <= first.progress)) continue;
+    if (distanceSquared(x,y,foe.x,foe.y) <= range**2) first = foe;
+  }
+  return first;
+}
+function damageEnemy(foe, damage, effect, flash = true) {
+  if (foe.hp <= 0) return;
+  const armor = effect === 'beam' ? 0 : (ENEMIES[foe.type].armor ?? 0);
+  foe.hp -= damage*(1-armor);
+  if (flash) foe.flash = .10;
+  if (foe.hp > 0) return;
+  game.credits += BOUNTY;
+  burst(foe.x,foe.y,7,palette[foe.type]);
+  if (!reducedMotion.matches) floatingBounty(foe.x,foe.y);
+}
+function shotTrace(x,y,tx,ty,effect) {
+  shots.push({x,y,tx,ty,effect,life:effect === 'beam' ? .19 : .12});
+}
+function explode(x,y,stats,effect,target = null) {
+  for (const foe of enemies) {
+    const radius = distanceSquared(x,y,foe.x,foe.y);
+    if (radius > stats.splash**2) continue;
+    const direct = foe === target || radius < 20**2;
+    damageEnemy(foe,direct ? stats.damage : stats.damage*.68,effect);
+  }
+  blasts.push({x,y,radius:stats.splash,effect,life:.36});
+  burst(x,y,effect === 'rocket' ? 19 : 11,palette[effect]);
+  if ((effect === 'rocket' || effect === 'ember') && audio && performance.now() >= nextBlastSound) {
+    sound('blast');
+    nextBlastSound = performance.now()+160;
+  }
+  if (stats.burn) {
+    fireZones.push({x,y,radius:stats.splash+6,damage:stats.burn,time:stats.duration,total:stats.duration});
+  }
+}
+function fire(tower,index) {
+  const [x,y] = PADS[index];
+  const type = TOWERS[tower.type];
+  const stats = type.tiers[tower.tier];
+  const target = firstInRange(x,y,stats.range);
+  if (!target) return;
+  tower.cooldown += stats.reload;
+  tower.aim = Math.atan2(target.y-y,target.x-x);
+  const effect = type.effect;
+  if (effect === 'rocket' || effect === 'ember') {
+    const flight = effect === 'ember' ? .5 : .31;
+    const [tx,ty] = effect === 'ember'
+      ? pointOnPath(Math.min(PATH_LENGTH,target.progress+target.speed*flight)) : [target.x,target.y];
+    projectiles.push({x,y,tx,ty,stats,effect,time:flight,flight,target:effect === 'rocket' ? target : null});
+    return;
+  }
+  shotTrace(x,y,target.x,target.y,effect);
+  if (stats.splash) explode(target.x,target.y,stats,effect,target);
+  else damageEnemy(target,stats.damage,effect);
+}
+function tickOrdnance(dt) {
+  for (let index=projectiles.length-1; index>=0; index--) {
+    const shot = projectiles[index];
+    shot.time -= dt;
+    if (shot.target?.hp > 0 && shot.target.progress < PATH_LENGTH) {
+      shot.tx = shot.target.x;
+      shot.ty = shot.target.y;
+    }
+    if (shot.time > 0) continue;
+    projectiles.splice(index,1);
+    explode(shot.tx,shot.ty,shot.stats,shot.effect,shot.target);
+  }
+  for (const foe of enemies) {
+    let damage = 0;
+    for (const zone of fireZones) {
+      if (distanceSquared(foe.x,foe.y,zone.x,zone.y) <= zone.radius**2) damage = Math.max(damage,zone.damage);
+    }
+    if (damage) damageEnemy(foe,damage*dt,'ember',false);
+  }
+  for (let index=fireZones.length-1; index>=0; index--) {
+    fireZones[index].time -= dt;
+    if (fireZones[index].time <= 0) fireZones.splice(index,1);
+  }
+}
+function vehicleFire(foe,gun,dt) {
+  foe.cooldown = Math.max(0,foe.cooldown-dt);
+  if (foe.cooldown) return;
+  let nearest = gun.range**2;
+  let target = -1;
+  loadout.forEach((tower,index) => {
+    if (!tower) return;
+    const [x,y] = PADS[index];
+    const distance = distanceSquared(foe.x,foe.y,x,y);
+    if (distance < nearest) {
+      nearest = distance;
+      target = index;
+    }
+  });
+  if (target === -1) return;
+  const [x,y] = PADS[target];
+  const tower = loadout[target];
+  foe.cooldown = gun.reload;
+  foe.aim = Math.atan2(y-foe.y,x-foe.x);
+  shotTrace(foe.x,foe.y,x,y,'counter');
+  tower.hp -= gun.damage+Math.max(0,game.wave-3)*.3;
+  if (tower.hp > 0) {
+    updateHealth(target);
+    return;
+  }
+  loadout[target] = null;
+  burst(x,y,20,palette.counter);
+  updatePad(target);
+  if (target === chosen) {
+    updateShop();
+    $('shopStatus').textContent = TOWERS[tower.type].label+' wurde getroffen. Die Stellung ist wieder frei.';
+  }
+}
+function tickWave(dt) {
+  game.elapsed += dt;
+  const wave = WAVES[game.wave];
+  while (game.spawned < wave.queue.length && wave.queue[game.spawned].time <= game.elapsed) {
+    spawn(wave.queue[game.spawned++],wave);
+  }
+  let hudChanged = false;
+  for (let index=enemies.length-1; index>=0; index--) {
+    const foe = enemies[index];
+    foe.flash = Math.max(0,foe.flash-dt);
+    foe.progress += foe.speed*dt;
+    const [x,y] = pointOnPath(foe.progress);
+    foe.facing = Math.atan2(y-foe.y,x-foe.x);
+    foe.x = x;
+    foe.y = y;
+    if (foe.progress >= PATH_LENGTH) {
+      enemies.splice(index,1);
+      game.lives = Math.max(0,game.lives-ENEMIES[foe.type].hearts);
+      hudChanged = true;
+    }
+  }
+  if (!game.lives) {
+    updateHUD();
+    finish(false);
+    return;
+  }
+  const before = game.credits;
+  tickOrdnance(dt);
+  loadout.forEach((tower,index) => {
+    if (!tower) return;
+    tower.cooldown = Math.max(-dt,tower.cooldown-dt);
+    if (tower.cooldown <= 0) fire(tower,index);
+  });
+  for (let index=enemies.length-1; index>=0; index--) {
+    const foe = enemies[index];
+    if (foe.hp <= 0) {
+      enemies.splice(index,1);
+      continue;
+    }
+    const gun = ENEMIES[foe.type].gun;
+    if (gun) vehicleFire(foe,gun,dt);
+  }
+  if (hudChanged || before !== game.credits) updateHUD();
+  if (before !== game.credits) updateAffordability();
+  if (game.spawned === wave.queue.length && enemies.length === 0) beginQuiz();
+}
+function beginQuiz() {
+  clearCombatEffects();
+  game.phase = 'quiz';
+  $('shopStatus').textContent = '';
+  game.completed++;
+  game.quizIndex = 0;
+  updateUI();
+  showQuestion();
+  $('quiz').showModal();
+  $('quizTitle').focus();
+}
+function questionAt(index) {
+  return QUESTIONS[game.wave*QUESTIONS_PER_WAVE+index];
+}
+function wordTiles(solution) {
+  const words = solution.replace(/[.?]$/,'').split(' ');
+  if (words[0] !== 'I') words[0] = words[0].toLowerCase();
+  // Die Startanordnung variiert pro Aufgabe und bleibt beim erneuten Spielen gleich.
+  const tiles = words.map((text,id) => ({text,id}));
+  let seed = game.wave*QUESTIONS_PER_WAVE+game.quizIndex+17;
+  for (let index=tiles.length-1; index>0; index--) {
+    seed = (Math.imul(seed,1664525)+1013904223)>>>0;
+    const position = Math.floor(seed/4294967296*(index+1));
+    [tiles[index],tiles[position]] = [tiles[position],tiles[index]];
+  }
+  if (tiles.every((tile,index) => tile.id === index)) [tiles[0],tiles[1]] = [tiles[1],tiles[0]];
+  return tiles;
+}
+function renderWords(focusTile = null) {
+  const bank = $('wordBank');
+  const line = $('wordSentence');
+  const buttons = [];
+  function makeTile(tile, selected) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = tile.text;
+    button.setAttribute('aria-pressed',String(selected));
+    button.addEventListener('click', () => {
+      if (game.locked) return;
+      if (selected) sentence.splice(sentence.indexOf(tile),1);
+      else sentence.push(tile);
+      renderWords(tile);
+    });
+    buttons.push([tile,button]);
+    return button;
+  }
+  line.replaceChildren(...sentence.map(tile => makeTile(tile,true)));
+  bank.replaceChildren(...wordBank.filter(tile => !sentence.includes(tile)).map(tile => makeTile(tile,false)));
+  syncQuizSubmit();
+  if (focusTile) buttons.find(([tile]) => tile === focusTile)[1].focus({preventScroll:true});
+}
+function syncQuizSubmit() {
+  const format = questionAt(game.quizIndex).format;
+  const ready = format === 'gap' ? $('gapInput').value.trim().length > 0 : sentence.length === wordBank.length;
+  $('quizSubmit').disabled = game.locked || !ready;
+}
+function showQuestion() {
+  const question = questionAt(game.quizIndex);
+  game.locked = false;
+  $('quizStep').textContent = 'Welle '+(game.wave+1)+' · Frage '+(game.quizIndex+1)+' / '+QUESTIONS_PER_WAVE;
+  $('quizCredits').textContent = game.credits+' Credits';
+  $('quizTitle').textContent = question.type === 'question' ? 'Bilde die Frage' : 'Bilde die Verneinung';
+  $('quizHint').textContent = {
+    gap:'Tippe das fehlende englische Wort.',
+    order:'Tippe die Wörter in der richtigen Reihenfolge an. Tippe auf ein Wort im Satz, um es zurückzulegen.',
+    choice:'Wähle die richtige Antwort.'
+  }[question.format];
+  $('prompt').textContent = question.question;
+  $('feedback').hidden = true;
+  $('nextQuestion').hidden = true;
+  $('answers').hidden = question.format !== 'choice';
+  $('answerForm').hidden = question.format === 'choice';
+  $('gapInput').hidden = question.format !== 'gap';
+  $('gapInput').value = '';
+  $('gapInput').readOnly = false;
+  $('orderInput').hidden = question.format !== 'order';
+  $('quizSubmit').hidden = false;
+  sentence = [];
+  wordBank = [];
+  if (question.format === 'order') {
+    wordBank = wordTiles(question.solution);
+    renderWords();
+  } else if (question.format === 'gap') {
+    syncQuizSubmit();
+  } else {
+    $('answers').replaceChildren(...question.options.map(option => {
+      const button = document.createElement('button');
+      button.lang = 'en';
+      button.textContent = option;
+      button.addEventListener('click', () => answer(option,button));
+      return button;
+    }));
+  }
+}
+function normalizeAnswer(value) {
+  return value.trim().toLowerCase().replace(/\s+/g,' ').replace(/[.?]$/,'').trim();
+}
+$('gapInput').addEventListener('input',syncQuizSubmit);
+$('answerForm').addEventListener('submit', event => {
+  event.preventDefault();
+  if (game.phase !== 'quiz' || game.locked || $('quizSubmit').disabled) return;
+  if (questionAt(game.quizIndex).format === 'gap') answer($('gapInput').value,$('gapInput'));
+  else answer(sentence.map(tile => tile.text).join(' '),$('wordSentence'));
+});
+function answer(value, selection) {
+  if (game.phase !== 'quiz' || game.locked) return;
+  game.locked = true;
+  const question = questionAt(game.quizIndex);
+  const correct = question.format === 'choice' ? value === question.solution
+    : normalizeAnswer(value) === normalizeAnswer(question.solution);
+  const reward = correct ? REWARD.correct : REWARD.wrong;
+  game.answered++;
+  if (correct) game.correct++;
+  game.credits += reward;
+  updateHUD();
+  $('quizCredits').textContent = game.credits+' Credits';
+  if (question.format === 'choice') {
+    for (const button of $('answers').children) {
+      if (button.textContent === question.solution) button.classList.add('correct');
+      else if (button === selection) button.classList.add('wrong');
+      button.setAttribute('aria-disabled','true');
+      button.tabIndex = -1;
+    }
+  } else {
+    $('gapInput').readOnly = true;
+    for (const button of $('orderInput').querySelectorAll('button')) button.disabled = true;
+    $('quizSubmit').hidden = true;
+  }
+  const feedback = $('feedback');
+  feedback.dataset.correct = String(correct);
+  feedback.textContent = (correct ? 'Treffer!' : 'Weiter geht’s!')+' +'+reward+' Credits. '+question.explanation;
+  const solution = document.createElement('strong');
+  solution.id = 'solutionLine';
+  solution.lang = 'en';
+  solution.textContent = question.format === 'gap' ? question.question.replace('___',question.solution)
+    : question.solution;
+  feedback.append(solution);
+  feedback.hidden = false;
+  const next = $('nextQuestion');
+  const more = game.quizIndex+1 < QUESTIONS_PER_WAVE;
+  next.textContent = more ? 'Nächste Frage' : game.wave+1 < WAVES.length ? 'Zur Bauphase' : 'Ergebnis ansehen';
+  next.hidden = false;
+  sound(correct ? 'correct' : 'wrong');
+  animate(selection,correct ? 'bounce' : 'shake');
+  if (correct) confetti($('quizEffects'),24);
+  next.focus({preventScroll:true});
+  next.scrollIntoView({block:'nearest'});
+}
+$('nextQuestion').addEventListener('click', () => {
+  if (game.phase !== 'quiz' || !game.locked) return;
+  game.quizIndex++;
+  if (game.quizIndex < QUESTIONS_PER_WAVE) {
+    showQuestion();
+    $('quizTitle').focus();
+    return;
+  }
+  $('quiz').close();
+  sound('level');
+  if (game.wave+1 === WAVES.length) {
+    finish(true);
+    return;
+  }
+  game.wave++;
+  game.phase = 'build';
+  updateUI();
+  const firstTower = loadout.findIndex(Boolean);
+  if (firstTower !== -1) padButtons[firstTower].focus({preventScroll:true});
+  animate(document.querySelector('.shell'),'glow');
+  confetti($('effects'),24);
+});
+function finish(won) {
+  clearCombatEffects();
+  game.phase = 'end';
+  updatePads();
+  $('workbench').hidden = true;
+  $('waveButton').hidden = true;
+  $('mission').textContent = won ? 'Archiv gerettet!' : 'Das Archiv ist gefallen';
+  $('resultTitle').textContent = $('mission').textContent;
+  $('resultStats').textContent = game.completed+' / '+WAVES.length+' Wellen geschafft. '+
+    game.correct+' / '+game.answered+' Antworten richtig. '+game.credits+' Credits übrig.';
+  $('results').showModal();
+  if (won) confetti($('resultEffects'),32);
+}
+for (const modal of [$('quiz'),$('results')]) modal.addEventListener('cancel', event => event.preventDefault());
+$('replay').addEventListener('click', () => {
+  $('results').close();
+  reset();
+  padButtons[0].focus();
+});
+$('back').addEventListener('click', () => {
+  if (!loadout.some(Boolean) && game.phase === 'build' && history.length > 1 && document.referrer) {
+    history.back();
+    return;
+  }
+  $('restartConfirm').showModal();
+});
+$('keepPlaying').addEventListener('click', () => $('restartConfirm').close());
+$('restart').addEventListener('click', () => {
+  $('restartConfirm').close();
+  reset();
+  padButtons[0].focus();
+});
+$('theme').addEventListener('click', () => {
+  const on = document.documentElement.dataset.theme !== 'psychedelic';
+  document.documentElement.dataset.theme = on ? 'psychedelic' : 'standard';
+  $('theme').setAttribute('aria-pressed',String(on));
+  setPalette();
+  sound('click');
+});
+$('sound').addEventListener('click', () => {
+  muted = !muted;
+  $('sound').setAttribute('aria-pressed',String(!muted));
+  $('sound').textContent = muted ? '♫̸' : '♪';
+  if (!muted) sound('click');
+});
+function sound(kind) {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (muted || !Audio) return;
+  audio ??= new Audio();
+  if (audio.state === 'suspended') audio.resume().catch(() => {});
+  const notes = {click:[440],correct:[523,659,784],wrong:[196],level:[392,523,659,784,1047],blast:[105]}[kind];
+  notes.forEach((note,index) => {
+    const at = audio.currentTime+index*.065;
+    const oscillator = audio.createOscillator();
+    const volume = audio.createGain();
+    oscillator.type = palette.neon ? 'triangle' : 'sine';
+    oscillator.frequency.setValueAtTime(note,at);
+    if (kind === 'wrong') oscillator.frequency.exponentialRampToValueAtTime(98,at+.19);
+    if (kind === 'blast') oscillator.frequency.exponentialRampToValueAtTime(38,at+.13);
+    volume.gain.setValueAtTime(.001,at);
+    volume.gain.exponentialRampToValueAtTime(kind === 'blast' ? .042 : .11,at+.012);
+    volume.gain.exponentialRampToValueAtTime(.001,at+.2);
+    oscillator.connect(volume);
+    volume.connect(audio.destination);
+    oscillator.start(at);
+    oscillator.stop(at+.205);
+  });
+}
+function animate(node, name) {
+  if (reducedMotion.matches) return;
+  node.classList.remove(name);
+  // Ein neuer Impuls startet denselben Effekt am Anfang.
+  void node.offsetWidth;
+  node.classList.add(name);
+  node.addEventListener('animationend', () => node.classList.remove(name),{once:true});
+}
+function confetti(layer, count) {
+  if (reducedMotion.matches) return;
+  for (let i=0; i<count; i++) {
+    const piece = document.createElement('i');
+    piece.className = 'confetti';
+    piece.style.left = '50%';
+    piece.style.top = '50%';
+    piece.style.background = palette.confetti[i%palette.confetti.length];
+    piece.style.setProperty('--x',(Math.random()*360-180)+'px');
+    piece.style.setProperty('--y',(-40-Math.random()*130)+'px');
+    piece.style.setProperty('--turn',(Math.random()*540-270)+'deg');
+    piece.addEventListener('animationend',() => piece.remove(),{once:true});
+    layer.append(piece);
+  }
+}
+function floatingBounty(x,y) {
+  const layer = $('effects');
+  if (layer.childElementCount >= 32) return;
+  const rect = field.getBoundingClientRect();
+  const label = document.createElement('span');
+  label.className = 'float';
+  label.textContent = '+'+BOUNTY;
+  label.style.left = rect.left+x/WIDTH*rect.width+'px';
+  label.style.top = rect.top+y/HEIGHT*rect.height+'px';
+  label.addEventListener('animationend',() => label.remove(),{once:true});
+  layer.append(label);
+}
+function burst(x,y,count,color) {
+  if (reducedMotion.matches) return;
+  for (const particle of particles) {
+    if (count === 0) break;
+    if (particle.life > 0) continue;
+    const angle = Math.random()*Math.PI*2;
+    const speed = 25+Math.random()*75;
+    Object.assign(particle,{x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,color,life:.45});
+    count--;
+  }
+}
+function setPalette() {
+  const style = getComputedStyle(document.documentElement);
+  const read = name => style.getPropertyValue(name).trim();
+  const neon = document.documentElement.dataset.theme === 'psychedelic';
+  palette = {
+    neon, mapA:read('--map-a'), mapB:read('--map-b'), road:read('--route'), edge:read('--route-edge'),
+    gold:neon ? '#FFFF00' : '#ffe082', ink:neon ? '#0D001A' : '#25253a',
+    rapid:neon ? '#FFFF00' : '#ffd667', beam:neon ? '#00FFFF' : '#6de4ef',
+    rocket:neon ? '#FF00FF' : '#ff86a4', ember:neon ? '#FF6600' : '#ff9b59',
+    orb:neon ? '#00FF41' : '#a8eb96', counter:neon ? '#FF0033' : '#ff6b73',
+    blob:neon ? '#BF00FF' : '#a77af0', dash:neon ? '#FF6600' : '#f19352',
+    brute:neon ? '#00FF41' : '#6fc2a3', boss:neon ? '#FF00FF' : '#ed6a9c',
+    crawler:neon ? '#BF00FF' : '#ad719d', tank:neon ? '#FFFF00' : '#c49057',
+    confetti:neon ? ['#FF00FF','#BF00FF','#00FFFF','#00FF41','#FFFF00','#FF6600','#FF0033']
+      : ['#FACC15','#16A34A','#EC4899','#F97316','#9333EA','#2563EB']
+  };
+  paintTerrain();
+}
+function resize() {
+  const width = field.getBoundingClientRect().width;
+  pixelScale = Math.min(2,window.devicePixelRatio || 1)*width/WIDTH;
+  field.width = terrain.width = Math.max(1,Math.round(WIDTH*pixelScale));
+  field.height = terrain.height = Math.max(1,Math.round(HEIGHT*pixelScale));
+  paintTerrain();
+}
+function oval(context,x,y,rx,ry,fill,stroke,width=4) {
+  context.beginPath();
+  context.ellipse(x,y,rx,ry,0,0,Math.PI*2);
+  context.fillStyle = fill;
+  context.fill();
+  if (stroke) {
+    context.lineWidth = width;
+    context.strokeStyle = stroke;
+    context.stroke();
+  }
+}
+function polygon(context,points,fill,stroke,width=4) {
+  context.beginPath();
+  points.forEach(([x,y],index) => index ? context.lineTo(x,y) : context.moveTo(x,y));
+  context.closePath();
+  context.fillStyle = fill;
+  context.fill();
+  if (stroke) {
+    context.lineJoin = 'round';
+    context.lineWidth = width;
+    context.strokeStyle = stroke;
+    context.stroke();
+  }
+}
+function rounded(context,x,y,w,h,r,fill,stroke,width=4) {
+  context.beginPath();
+  context.roundRect(x,y,w,h,r);
+  context.fillStyle = fill;
+  context.fill();
+  if (stroke) {
+    context.lineWidth = width;
+    context.strokeStyle = stroke;
+    context.stroke();
+  }
+}
+function drawTree(x,y,scale) {
+  const neon = palette.neon;
+  ground.save();
+  ground.translate(x,y);
+  ground.scale(scale,scale);
+  oval(ground,4,0,34,13,'#16193255');
+  rounded(ground,-6,-37,12,39,4,neon?'#FF6600':'#b67d69',palette.ink);
+  const canopy = neon?'#001A0D':'#366b60';
+  const rim = neon?'#00FF41':'#263849';
+  polygon(ground,[[-28,-15],[-21,-31],[-30,-33],[-14,-54],[-21,-54],[0,-83],[22,-54],[14,-54],[29,-33],[21,-31],[29,-15],[0,-7]],canopy,rim);
+  polygon(ground,[[-17,-24],[-6,-39],[-14,-40],[-2,-60],[-1,-70],[0,-28]],neon?'#00FF41':'#68a486');
+  ground.restore();
+}
+function portal() {
+  const neon = palette.neon;
+  oval(ground,38,151,35,13,'#16193270');
+  rounded(ground,10,78,56,73,23,neon?'#BF00FF':'#795b9f',palette.ink);
+  rounded(ground,21,89,34,57,15,neon?'#0D001A':'#30224c',neon?'#FF00FF':'#c2a4e8',3);
+  oval(ground,37,110,7,10,neon?'#FF00FF':'#d49cfa');
+  oval(ground,36,111,3,6,neon?'#00FFFF':'#f9dafa');
+  ground.font = '900 15px Nunito, sans-serif';
+  ground.textAlign = 'center';
+  rounded(ground,3,53,70,23,7,palette.ink);
+  ground.fillStyle = neon?'#FF00FF':'#f6e8ff';
+  ground.fillText('PORTAL',38,70);
+}
+function archive() {
+  const neon = palette.neon;
+  ground.save();
+  ground.translate(744,315);
+  oval(ground,2,38,54,18,'#16193270');
+  rounded(ground,-39,-53,78,86,8,neon?'#0D001A':'#eec8a0',neon?'#00FFFF':palette.ink);
+  for (const x of [-30,-12,12,30]) rounded(ground,x-3,-33,6,50,3,neon?'#00FFFF':'#bd8d7f');
+  polygon(ground,[[-49,-47],[0,-88],[49,-47]],neon?'#BF00FF':'#8c68be',palette.ink);
+  polygon(ground,[[-36,-50],[0,-78],[36,-50]],neon?'#FF00FF':'#c4a4e2');
+  rounded(ground,-12,-12,24,44,6,neon?'#BF00FF':'#6d5086',palette.ink);
+  oval(ground,6,13,2.4,2.4,palette.gold);
+  oval(ground,0,-59,6,6,palette.gold,palette.ink,2);
+  rounded(ground,-43,-124,86,27,7,palette.ink);
+  ground.font = '900 16px Nunito, sans-serif';
+  ground.textAlign = 'center';
+  ground.fillStyle = neon?'#00FFFF':'#f6e8ff';
+  ground.fillText('ARCHIV',0,-105);
+  ground.restore();
+}
+function paintTerrain() {
+  if (!palette) return;
+  ground.setTransform(pixelScale,0,0,pixelScale,0,0);
+  const gradient = ground.createLinearGradient(0,0,WIDTH,HEIGHT);
+  gradient.addColorStop(0,palette.mapA);
+  gradient.addColorStop(1,palette.mapB);
+  ground.fillStyle = gradient;
+  ground.fillRect(0,0,WIDTH,HEIGHT);
+  // Fester Seed für die Dekoration, damit Größen- und Themewechsel die Karte erhalten.
+  let seed = 317;
+  const random = () => {
+    seed = (Math.imul(seed,1664525)+1013904223)>>>0;
+    return seed/4294967296;
+  };
+  const n = palette.neon;
+  for (let i=0;i<190;i++) {
+    const x=random()*WIDTH,y=random()*HEIGHT, r=2+random()*11;
+    oval(ground,x,y,r,r*.44,n ? (i%2?'#00FF4122':'#FF00FF33') : (i%2?'#a0c68f32':'#14283739'));
+  }
+  for (let i=0;i<80;i++) {
+    const x=random()*WIDTH,y=random()*HEIGHT;
+    oval(ground,x,y,1.3,1.3,n?'#00FFFF88':'#fff2bf55');
+  }
+  ground.lineCap = 'round';
+  ground.lineJoin = 'round';
+  ground.beginPath();
+  PATH.forEach(([x,y],index) => index ? ground.lineTo(x,y) : ground.moveTo(x,y));
+  for (const [width,color] of [[57,'#151c2d55'],[49,palette.edge],[40,palette.road]]) {
+    ground.strokeStyle = color;
+    ground.lineWidth = width;
+    ground.stroke();
+  }
+  ground.setLineDash([3,14]);
+  ground.strokeStyle = n?'#00FFFF88':'#78526499';
+  ground.lineWidth = 2.5;
+  ground.stroke();
+  ground.setLineDash([]);
+  for (const [x,y,angle] of [[100,126,0],[202,278,Math.PI/2],[332,335,0],[394,181,-Math.PI/2],[527,102,0],[593,245,Math.PI/2],[667,322,0]]) {
+    ground.save();
+    ground.translate(x,y);
+    ground.rotate(angle);
+    polygon(ground,[[-9,-9],[1,-9],[10,0],[1,9],[-9,9],[0,0]],n?'#00FFFF':'#805b58');
+    ground.restore();
+  }
+  for (const [x,y,s] of [[86,92,.94],[165,83,.57],[229,66,.66],[363,58,.69],[450,64,.55],[520,71,.75],
+    [657,105,.83],[718,107,1.13],[771,133,.77],[65,276,.88],[40,237,.63],[138,290,.57],
+    [274,178,.57],[341,253,.67],[542,235,.73],[646,190,.67],[35,454,1.12],[84,435,.68],
+    [200,455,1.05],[258,448,.78],[361,455,1.17],[435,449,.69],[580,451,.79],[641,442,.7],[778,467,1.03]]) drawTree(x,y,s);
+  for (const [x,y] of [[59,179],[104,252],[171,384],[242,385],[316,388],[448,322],[635,363],[762,181],[568,62],[270,74]]) {
+    polygon(ground,[[x-9,y+3],[x-11,y-3],[x-4,y-10],[x+5,y-10],[x+12,y],[x+7,y+6]],
+      n?'#0D001A':'#77828c',n?'#BF00FF':'#36494f',2);
+    polygon(ground,[[x-6,y-3],[x-3,y-8],[x+4,y-8],[x+7,y-3]],n?'#BF00FF':'#b2b5b4');
+  }
+  for (const [x,y,lane] of PADS) {
+    if (lane) continue;
+    oval(ground,x+2,y+7,36,33,'#16193265');
+    oval(ground,x,y,33,32,n?'#001A0D':'#65907a',n?'#00FF41':'#293f45',3);
+  }
+  portal();
+  archive();
+}
+function drawTower(tower,index) {
+  const [x,y] = PADS[index];
+  const type = TOWERS[tower.type];
+  const color = palette[type.effect];
+  const ink = palette.ink;
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.scale(1+tower.tier*.09,1+tower.tier*.09);
+  oval(ctx,3,14,24,12,'#16193288');
+  if (type.lane) {
+    const heavy = tower.type === 'golem';
+    const width = heavy ? 23 : 15;
+    rounded(ctx,-width,3,width*.9,16,5,ink,color,2);
+    rounded(ctx,width*.1,3,width*.9,16,5,ink,color,2);
+    rounded(ctx,-width,-8,2*width,20,7,color,ink);
+    if (heavy) {
+      polygon(ctx,[[-32,-11],[-19,-18],[-13,-4],[-18,10],[-30,10]],color,ink);
+      polygon(ctx,[[32,-11],[19,-18],[13,-4],[18,10],[30,10]],color,ink);
+      polygon(ctx,[[-14,-12],[-12,-30],[11,-30],[16,-17],[9,-7],[-8,-7]],color,ink);
+      polygon(ctx,[[-6,-19],[0,-24],[6,-19],[0,-14]],ink);
+      oval(ctx,-4,-20,1.8,1.8,color);
+      oval(ctx,4,-20,1.8,1.8,color);
+      polygon(ctx,[[-7,-1],[0,-6],[7,-1],[0,6]],ink);
+    } else {
+      oval(ctx,0,-12,12,11,ink,color,3);
+      rounded(ctx,-9,-14,18,5,2,color);
+      ctx.rotate(tower.aim);
+      rounded(ctx,5,-4,18,8,3,ink,color,2);
+      rounded(ctx,12,-2,9,4,1,color);
+    }
+    ctx.restore();
+    return;
+  }
+  rounded(ctx,-24,-20,48,40,13,ink,color,3);
+  rounded(ctx,-18,-16,36,32,9,palette.neon?'#0D001A':'#58536d',color,2);
+  ctx.rotate(tower.aim);
+  if (tower.type === 'smg') {
+    rounded(ctx,2,-6,28,12,3,ink,color,2);
+    rounded(ctx,15,-3,13,6,2,color);
+    rounded(ctx,-8,-10,17,20,6,color,ink,3);
+  } else if (tower.type === 'laser') {
+    polygon(ctx,[[-13,-11],[10,-12],[24,-7],[24,7],[10,12],[-13,11]],color,ink);
+    polygon(ctx,[[5,-5],[26,-4],[26,4],[5,5]],ink);
+    rounded(ctx,10,-2,17,4,2,color);
+  } else if (tower.type === 'rocket') {
+    for (const offset of [-8,8]) {
+      rounded(ctx,-10,offset-6,32,12,4,color,ink,3);
+      oval(ctx,21,offset,5,5,ink,color,2);
+    }
+  } else {
+    rounded(ctx,-12,-12,25,24,6,ink,color,3);
+    polygon(ctx,[[-4,-3],[17,-6],[27,0],[17,6],[-4,3]],color,ink,2);
+    oval(ctx,15,0,6,6,color,ink,2);
+  }
+  ctx.restore();
+}
+function drawVehicle(foe,info,color) {
+  const size = info.size;
+  const ink = palette.ink;
+  ctx.save();
+  ctx.translate(foe.x,foe.y);
+  ctx.rotate(foe.facing);
+  rounded(ctx,-size,-15,size*2,30,7,color,ink);
+  for (const offset of [-1,1]) {
+    const treadY = 13*offset;
+    rounded(ctx,-size,treadY-5,size*2,10,5,ink,color,2);
+    const rotation = reducedMotion.matches ? 0 : foe.progress%8;
+    for (let x=-size+6; x<size-3; x+=8) {
+      const axle = x+rotation < size-2 ? x+rotation : x+rotation-size*2+8;
+      if (axle > -size+1) oval(ctx,axle,treadY,2,2,info.glow);
+    }
+  }
+  rounded(ctx,-size+7,-7,11,14,3,ink);
+  rounded(ctx,size-4,-9,4,6,1,info.glow);
+  rounded(ctx,size-4,3,4,6,1,info.glow);
+  ctx.rotate(foe.aim-foe.facing);
+  rounded(ctx,3,-4,size-2,8,3,ink,color,2);
+  oval(ctx,0,0,size*.48,size*.42,color,ink,3);
+  oval(ctx,2,-2,size*.18,size*.14,info.glow);
+  ctx.restore();
+}
+function drawWalker(foe,info,color) {
+  const size = info.size;
+  const stride = reducedMotion.matches ? 0 : Math.sin(foe.progress*.15)*size*.30;
+  const x = foe.x;
+  const y = foe.y;
+  const ink = palette.ink;
+  for (const offset of [-1,1]) {
+    const foot = y+size*.8+stride*offset;
+    oval(ctx,x+offset*size*.48,foot,size*.31,size*.26,ink,color,2);
+    oval(ctx,x+offset*size*.75,y-size*.03-stride*offset*.4,size*.30,size*.43,color,ink,3);
+  }
+  if (foe.type === 'brute') {
+    polygon(ctx,[[x-size,y],[x-size*.8,y-size*.78],[x+size*.8,y-size*.78],[x+size,y],
+      [x+size*.68,y+size*.62],[x-size*.68,y+size*.62]],color,ink);
+    rounded(ctx,x-size*.52,y+size*.23,size*1.04,size*.34,5,ink,color,2);
+  } else {
+    oval(ctx,x,y-size*.24,size*.82,size*.75,color,ink);
+  }
+  if (foe.type === 'dash') {
+    polygon(ctx,[[x-size*.66,y],[x-size*1.17,y+size*.20],[x-size*.8,y+size*.40],[x-size*.22,y+size*.22]],info.glow,ink,2);
+  }
+  if (foe.type === 'boss') {
+    polygon(ctx,[[x-17,y-18],[x-22,y-40],[x-8,y-33],[x,y-45],[x+9,y-33],[x+22,y-40],[x+17,y-18]],palette.gold,ink);
+  }
+  for (const offset of [-1,1]) {
+    oval(ctx,x+offset*size*.34,y-size*.24,size*.21,size*.23,info.glow,ink,2);
+    oval(ctx,x+offset*size*.34+Math.cos(foe.facing)*size*.06,y-size*.23,size*.08,size*.10,ink);
+  }
+}
+function drawEnemy(foe) {
+  const info = ENEMIES[foe.type];
+  const size = info.size;
+  const color = foe.flash && !reducedMotion.matches ? (palette.neon ? palette.gold : info.glow) : palette[foe.type];
+  oval(ctx,foe.x+2,foe.y+size*.57,size+1,size*.38,'#16193266');
+  if (info.gun) drawVehicle(foe,info,color);
+  else drawWalker(foe,info,color);
+  if (foe.hp < foe.maxHP || foe.type === 'boss') {
+    const x = foe.x-size;
+    const y = foe.y-size-(foe.type === 'boss' ? 22 : 8);
+    rounded(ctx,x,y,2*size,6,2,palette.ink);
+    rounded(ctx,x+1,y+1,Math.max(1,(2*size-2)*foe.hp/foe.maxHP),4,2,palette.neon?'#00FF41':'#aff196');
+  }
+}
+function drawFireZones() {
+  for (const zone of fireZones) {
+    ctx.globalAlpha = .35+.45*zone.time/zone.total;
+    oval(ctx,zone.x,zone.y,zone.radius,zone.radius,
+      palette.neon?'#FF660055':'#f77a5248',palette.ember,2);
+    for (let i=0; i<5; i++) {
+      const angle = i*Math.PI*2/5;
+      const x = zone.x+Math.cos(angle)*zone.radius*.45;
+      const y = zone.y+Math.sin(angle)*zone.radius*.45;
+      const height = reducedMotion.matches ? 12 : 11+4*Math.sin(zone.time*12+i);
+      polygon(ctx,[[x-7,y+6],[x-9,y],[x-4,y-height*.72],[x,y-4],[x+3,y-height],
+        [x+8,y-2],[x+7,y+6],[x,y+8]],palette.ember,palette.ink,2);
+      oval(ctx,x,y+3,2.4,4,palette.gold);
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+function drawProjectiles() {
+  for (const shot of projectiles) {
+    const t = 1-shot.time/shot.flight;
+    const x = shot.x+(shot.tx-shot.x)*t;
+    const y = shot.y+(shot.ty-shot.y)*t-(shot.effect === 'ember' ? 38*Math.sin(t*Math.PI) : 0);
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(Math.atan2(shot.ty-shot.y,shot.tx-shot.x));
+    if (shot.effect === 'rocket') {
+      polygon(ctx,[[-8,-4],[4,-4],[10,0],[4,4],[-8,4]],palette.rocket,palette.ink,2);
+      polygon(ctx,[[-8,-3],[-15,0],[-8,3]],palette.gold);
+    } else {
+      oval(ctx,0,0,7,6,palette.ember,palette.ink,2);
+      oval(ctx,-1,-2,3,2,palette.gold);
+    }
+    ctx.restore();
+  }
+}
+function drawCombatEffects(dt) {
+  for (let index=shots.length-1; index>=0; index--) {
+    const shot = shots[index];
+    shot.life -= dt;
+    if (shot.life <= 0) {
+      shots.splice(index,1);
+      continue;
+    }
+    const effect = shot.effect;
+    ctx.globalAlpha = reducedMotion.matches ? .55 : Math.min(.95,shot.life/.12);
+    ctx.lineWidth = effect === 'beam' ? 7 : effect === 'orb' ? 5 : 2.5;
+    ctx.strokeStyle = palette[effect];
+    ctx.beginPath();
+    ctx.moveTo(shot.x,shot.y);
+    ctx.lineTo(shot.tx,shot.ty);
+    ctx.stroke();
+    if (effect === 'beam') {
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = palette.gold;
+      ctx.stroke();
+    }
+  }
+  for (let index=blasts.length-1; index>=0; index--) {
+    const blast = blasts[index];
+    blast.life -= dt;
+    if (blast.life <= 0) {
+      blasts.splice(index,1);
+      continue;
+    }
+    const t = 1-blast.life/.36;
+    const radius = blast.radius*(reducedMotion.matches ? .75 : .36+.64*t);
+    const color = palette[blast.effect];
+    ctx.globalAlpha = reducedMotion.matches ? .48 : .78*(1-t);
+    oval(ctx,blast.x,blast.y,radius,radius,color,palette.gold,3);
+    oval(ctx,blast.x,blast.y,radius*.45,radius*.45,palette.gold,color,3);
+  }
+  ctx.globalAlpha = 1;
+}
+function render(dt) {
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.drawImage(terrain,0,0);
+  ctx.setTransform(pixelScale,0,0,pixelScale,0,0);
+  if (chosen !== null && canManageTowers()) {
+    const tower = loadout[chosen];
+    const radius = tower ? TOWERS[tower.type].tiers[tower.tier].range : PADS[chosen][2] ? 98 : 129;
+    const [x,y] = PADS[chosen];
+    oval(ctx,x,y,radius,radius,palette.neon?'#00FFFF22':'#ffe89930',palette.gold,2);
+  }
+  drawFireZones();
+  enemies.forEach(drawEnemy);
+  loadout.forEach((tower,index) => { if (tower) drawTower(tower,index); });
+  drawProjectiles();
+  drawCombatEffects(dt);
+  for (const particle of particles) {
+    if (particle.life <= 0) continue;
+    particle.life -= dt;
+    particle.x += particle.vx*dt;
+    particle.y += particle.vy*dt;
+    particle.vy += 90*dt;
+    ctx.globalAlpha = Math.max(0,particle.life/.45);
+    oval(ctx,particle.x,particle.y,3,3,particle.color);
+    ctx.globalAlpha = 1;
+  }
+}
+function frame(now) {
+  const dt = Math.min((now-last)/1000,.05);
+  last = now;
+  if (game.phase === 'wave' && !$('restartConfirm').open) {
+    for (let step=0; step<game.speed && game.phase === 'wave'; step++) tickWave(dt);
+  }
+  render(dt);
+  requestAnimationFrame(frame);
+}
+
+reset();
+setPalette();
+resize();
+new ResizeObserver(resize).observe(field);
+requestAnimationFrame(frame);
+</script>
+<!-- lernspiele:stats-start -->
+<script>
+(function () {
+  var h = location.hostname;
+  if (location.protocol === "file:" || h === "localhost" || h === "127.0.0.1") return;
+  var CODE = "spor-tler";
+  var GAME = "to-be-defense";
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://" + CODE + ".goatcounter.com/count");
+  document.head.appendChild(s);
+  // Spielzeit: sichtbare Sekunden zählen, bei Meilensteinen je 1 Event senden.
+  var MEILENSTEINE = [1, 3, 5, 10, 15, 20]; // Minuten
+  var sichtbar = 0, gesendet = 0;
+  setInterval(function () {
+    if (document.visibilityState !== "visible") return;
+    sichtbar += 10;
+    while (gesendet < MEILENSTEINE.length && sichtbar >= MEILENSTEINE[gesendet] * 60) {
+      var min = MEILENSTEINE[gesendet++];
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({
+          path: "zeit/" + GAME + "/" + min + "min",
+          title: "Spielzeit " + GAME + ": " + min + " min",
+          event: true
+        });
+      }
+    }
+  }, 10000);
+})();
+</script>
+<!-- lernspiele:stats-end -->
+</body>
+</html>
