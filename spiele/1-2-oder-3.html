@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="de-AT" data-theme="standard">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1, 2 oder 3 · Present Simple</title>
+<meta name="lernspiel:titel" content="1, 2 oder 3">
+<meta name="lernspiel:thema" content="Present Simple">
+<meta name="lernspiel:stufe" content="5. Schulstufe">
+<meta name="lernspiel:fach" content="Englisch">
+<meta name="lernspiel:beschreibung" content="Beamer-Quiz fürs Klassenzimmer mit 15 Fragen und einer funkelnden Auflösung.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+:root {
+  --font-heading: 'Fredoka One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-body: Nunito, system-ui, sans-serif;
+  --color-primary-blue: #2563eb;
+  --color-primary-yellow: #facc15;
+  --color-primary-green: #16a34a;
+  --color-primary-red: #dc2626;
+  --color-primary-purple: #9333ea;
+  --color-bg-main: #fff9f0;
+  --color-bg-card: #fff;
+  --color-bg-dark: #1e1b4b;
+  --color-accent-orange: #f97316;
+  --color-accent-pink: #ec4899;
+  --color-accent-teal: #0d9488;
+  --color-success: #22c55e;
+  --color-error: #ef4444;
+  --color-warning: #f59e0b;
+  --color-info: #3b82f6;
+  --color-text-dark: #1f2937;
+  --color-text-light: #f9fafb;
+  --color-border: #e5e7eb;
+  --shadow-card: 4px 4px 0 #1f2937;
+  --shadow-button: 3px 3px 0 #0005;
+  --shadow-hover: 6px 6px 0 #0006;
+  --stage-top: var(--color-bg-dark);
+  --stage-bottom: #2d1857;
+  --stage-glow: #5a3786;
+  --stage-text: #f9fafb;
+  --stage-subtle: #e1d7f0;
+  --stage-line: #ffffff42;
+  --accent: var(--color-primary-yellow);
+  --outline: #1e1b4b;
+  --panel: var(--color-bg-main);
+  --panel-text: var(--color-bg-dark);
+  --panel-subtle: #4b3b64;
+  --correct: #c8facc;
+  --incorrect: #f1e9fa;
+  --control: #4a2d70;
+  --ease-pop: cubic-bezier(.34, 1.56, .64, 1);
+}
+:root[data-theme="psychedelic"] {
+  --color-bg-main: #000;
+  --psycho-bg-pulse-a: #0d001a;
+  --psycho-bg-pulse-b: #001a0d;
+  --neon-pink: #ff00ff;
+  --neon-green: #00ff41;
+  --neon-yellow: #ffff00;
+  --neon-cyan: #00ffff;
+  --neon-orange: #ff6600;
+  --neon-purple: #bf00ff;
+  --neon-red: #ff0033;
+  --shadow-card: 0 0 20px #ff00ff, 0 0 40px #bf00ff;
+  --shadow-button: 0 0 12px #00ffff, 0 0 24px #00ffff;
+  --shadow-hover: 0 0 16px #00ffff, 0 0 26px #00ffff;
+  --glow-soft: 0 0 8px;
+  --glow-medium: 0 0 16px;
+  --glow-hard: 0 0 32px 8px;
+  --stage-top: var(--color-bg-main);
+  --stage-bottom: var(--psycho-bg-pulse-a);
+  --stage-glow: var(--psycho-bg-pulse-b);
+  --stage-text: var(--neon-cyan);
+  --stage-subtle: var(--neon-cyan);
+  --stage-line: var(--neon-purple);
+  --accent: var(--neon-yellow);
+  --outline: var(--color-bg-main);
+  --panel: var(--color-bg-main);
+  --panel-text: var(--neon-cyan);
+  --panel-subtle: var(--neon-cyan);
+  --correct: var(--neon-green);
+  --incorrect: var(--psycho-bg-pulse-a);
+  --control: var(--color-bg-main);
+  --color-accent-orange: var(--neon-orange);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--stage-text);
+  font: 800 1rem/1.35 var(--font-body);
+  background:
+    radial-gradient(ellipse at 50% 12%, var(--stage-glow), transparent 58%),
+    radial-gradient(circle, var(--stage-line) 1px, transparent 1.5px) 0 0 / 32px 32px,
+    linear-gradient(160deg, var(--stage-top), var(--stage-bottom));
+}
+main {
+  width: min(800px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: clamp(16px, 4vh, 40px) 0 24px;
+}
+header, .board, footer { animation: arrival .45s var(--ease-pop) both; }
+header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 8px 16px;
+  margin-bottom: 24px;
+}
+.brand {
+  margin: 0 0 8px;
+  color: var(--stage-subtle);
+  font-weight: 900;
+  font-size: .875rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+h1, h2, .number { font-family: var(--font-heading); font-weight: 400; }
+h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -.025em;
+  text-shadow: 0 4px var(--outline);
+}
+h1 strong { font-weight: inherit; color: var(--accent); }
+.subtitle { margin: 8px 0 0; color: var(--stage-subtle); }
+.tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+button {
+  min-height: 48px;
+  min-width: 48px;
+  font: 900 1.375rem/1.15 var(--font-body);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+}
+button:focus-visible { outline: 3px solid var(--color-accent-orange); outline-offset: 4px; }
+@media (hover: hover) {
+  button:hover { transform: scale(1.05); box-shadow: var(--shadow-hover); }
+}
+button:active { transform: translate(2px, 2px); }
+.tool {
+  background: var(--control);
+  color: var(--stage-text);
+  border: 2px solid var(--stage-line);
+}
+.tool[aria-pressed="true"] { border-color: var(--accent); }
+.board {
+  padding: clamp(12px, 3vw, 24px);
+  border: 4px solid var(--outline);
+  border-radius: 24px;
+  background: var(--panel);
+  color: var(--panel-text);
+  box-shadow: var(--shadow-card);
+}
+.question-card { text-align: center; padding: 8px 4px 16px; }
+.round {
+  margin: 0 0 8px;
+  color: var(--panel-subtle);
+  font-size: clamp(.85rem, 1.8vw, 1rem);
+  font-weight: 900;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+h2 { margin: 0; font-size: clamp(1.5rem, 3.8vw, 2.15rem); line-height: 1.17; }
+.sentence { margin: 8px 0 0; font-size: clamp(1.25rem, 3.4vw, 1.8rem); font-weight: 900; }
+.answers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 16px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.answer {
+  --tile: #d7e5ff;
+  --tile-depth: #a7c3ff;
+  --digit: var(--color-primary-blue);
+  --digit-text: var(--color-text-light);
+  position: relative;
+  min-width: 0;
+  min-height: clamp(136px, 22vh, 180px);
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 8px;
+  padding: 12px 8px 24px;
+  text-align: center;
+  color: var(--color-bg-dark);
+  background: linear-gradient(156deg, var(--tile), var(--tile-depth));
+  border: 4px solid var(--outline);
+  border-radius: 16px;
+  box-shadow: var(--shadow-button), inset 0 3px #ffffff6b;
+}
+.answer:nth-child(2) { --tile: #fff1aa; --tile-depth: #ffda51; --digit: var(--color-primary-yellow); --digit-text: var(--color-bg-dark); }
+.answer:nth-child(3) { --tile: #ffd5ed; --tile-depth: #f5a9da; --digit: #8d2665; }
+[data-theme="psychedelic"] .answer { --tile: var(--neon-cyan); --tile-depth: var(--neon-cyan); --digit: var(--outline); --digit-text: var(--tile); }
+[data-theme="psychedelic"] .answer:nth-child(2) { --tile: var(--neon-yellow); --tile-depth: var(--neon-yellow); }
+[data-theme="psychedelic"] .answer:nth-child(3) { --tile: var(--neon-pink); --tile-depth: var(--neon-pink); }
+[data-theme="psychedelic"] .answer { color: var(--outline); }
+.number {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 3px solid var(--outline);
+  border-radius: 14px;
+  background: var(--digit);
+  color: var(--digit-text);
+  font-size: 2.15rem;
+  line-height: 1;
+}
+.option { font-size: clamp(1.03rem, 2.7vw, 1.55rem); line-height: 1.18; overflow-wrap: anywhere; }
+.answer.correct {
+  --tile: var(--correct);
+  --tile-depth: var(--correct);
+  border-color: #14532d;
+  box-shadow: 0 0 0 3px var(--correct), 0 0 24px #22c55e86;
+  animation: bounce .18s var(--ease-pop);
+}
+[data-theme="psychedelic"] .answer.correct { border-color: var(--neon-green); box-shadow: var(--glow-medium) var(--neon-green); }
+.answer.incorrect {
+  --tile: var(--incorrect);
+  --tile-depth: var(--incorrect);
+  animation: shake .2s ease-out;
+}
+[data-theme="psychedelic"] .answer.incorrect { color: var(--stage-text); border-color: var(--stage-line); box-shadow: none; }
+.result {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 1.125rem;
+  font-weight: 900;
+}
+.result:not(:empty) {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--color-text-light);
+  background: #14532d;
+  border-radius: 50%;
+}
+.recap {
+  margin: 16px 0 0;
+  padding: 8px 12px;
+  border-left: 4px solid var(--color-primary-green);
+  background: color-mix(in srgb, var(--correct), var(--panel) 76%);
+  border-radius: 8px;
+  font-size: clamp(1rem, 2.6vw, 1.25rem);
+}
+.recap strong { display: block; }
+.controls { display: grid; justify-items: center; gap: 8px; padding-top: 16px; text-align: center; }
+.hint { color: var(--panel-subtle); margin: 0; }
+.action {
+  min-height: 56px;
+  padding: 8px 24px;
+  border: 4px solid var(--outline);
+  background: linear-gradient(155deg, #ffe375, var(--accent));
+  color: var(--color-bg-dark);
+  box-shadow: var(--shadow-button);
+}
+[data-theme="psychedelic"] .action { background: var(--accent); color: var(--outline); }
+#finish { padding: clamp(16px, 6vw, 48px) 8px 16px; text-align: center; }
+#finish p { font-size: 1.25rem; }
+footer { margin-top: 20px; }
+.progress-caption { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+progress {
+  display: block;
+  width: 100%;
+  height: 12px;
+  border: 1px solid var(--stage-line);
+  border-radius: 99px;
+  overflow: hidden;
+  appearance: none;
+  background: var(--stage-top);
+  accent-color: var(--accent);
+}
+progress::-webkit-progress-bar { background: var(--stage-top); }
+progress::-webkit-progress-value { background: var(--accent); }
+progress::-moz-progress-bar { background: var(--accent); }
+#sparks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+[data-theme="psychedelic"] .board { animation: round-pop .3s var(--ease-pop); border-color: var(--neon-purple); }
+@keyframes arrival { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes bounce { 0% { transform: scale(1.04, .94); } 55% { transform: scale(.99, 1.06); } 100% { transform: none; } }
+@keyframes shake {
+  0%, 100% { transform: none; }
+  16%, 49%, 82% { transform: translateX(-3px); }
+  33%, 66%, 92% { transform: translateX(3px); }
+}
+@keyframes round-pop { 45% { transform: scale(1.035); text-shadow: 0 0 12px var(--accent); } }
+@media (max-width: 500px) {
+  .answers { grid-template-columns: 1fr; }
+  .answer { min-height: 64px; grid-template-columns: auto 1fr; justify-items: start; align-items: center; padding: 8px 36px 8px 8px; text-align: left; }
+  .number { width: 40px; height: 40px; font-size: 1.5rem; border-radius: 8px; }
+  .result { top: 50%; translate: 0 -50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  button:hover, button:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <p class="brand">School Games · Quizshow</p>
+      <h1><strong>1, 2</strong> oder <strong>3</strong></h1>
+      <p class="subtitle"><span lang="en">Present Simple</span> · 5. Schulstufe</p>
+    </div>
+    <div class="tools">
+      <button class="tool" id="sound" type="button" aria-label="Ton" aria-pressed="true" title="Ton ein- oder ausschalten">🔊</button>
+      <button class="tool" id="theme" type="button" aria-label="Psychedelic Mode" aria-pressed="false" title="Psychedelic Mode">🌈</button>
+    </div>
+  </header>
+  <section class="board" aria-labelledby="question">
+    <div id="play">
+      <div class="question-card">
+        <p id="round" class="round"></p>
+        <h2 id="question" tabindex="-1"></h2>
+        <p id="sentence" class="sentence" lang="en" hidden></p>
+      </div>
+      <ol class="answers" aria-label="Antwortfelder">
+        <li class="answer"><span class="number" aria-hidden="true">1</span><span class="option"></span><span class="result" aria-hidden="true"></span></li>
+        <li class="answer"><span class="number" aria-hidden="true">2</span><span class="option"></span><span class="result" aria-hidden="true"></span></li>
+        <li class="answer"><span class="number" aria-hidden="true">3</span><span class="option"></span><span class="result" aria-hidden="true"></span></li>
+      </ol>
+      <div id="announcement" role="status" aria-atomic="true">
+        <p id="recap" class="recap" hidden><strong id="solution"></strong><span id="explanation"></span></p>
+      </div>
+    </div>
+    <div id="finish" hidden>
+      <h2 id="finish-title" tabindex="-1">Das Finale ist geschafft!</h2>
+      <p></p>
+    </div>
+    <div class="controls">
+      <p class="hint" id="hint">Springt zu eurem Feld und nennt eure Antwort.</p>
+      <button id="action" class="action" type="button">Auflösen</button>
+    </div>
+  </section>
+  <footer>
+    <div class="progress-caption">
+      <span id="position"></span>
+      <span id="progress-label"></span>
+    </div>
+    <progress id="progress" aria-label="Aufgelöste Fragen" value="0" max="15"></progress>
+  </footer>
+</main>
+<canvas id="sparks" aria-hidden="true"></canvas>
+<!-- Aufgaben austauschen: correct ist der Index der Lösung (0 = Feld 1). -->
+<script type="application/json" id="question-data">
+[
+  {"round":1,"type":"Verwendung","question":"Wann passt das Present Simple?","options":["Bei einer Gewohnheit","Bei einem Ereignis gestern","Bei etwas, das gerade passiert"],"correct":0,"feedback":"Für Gewohnheiten passt das Present Simple. Beispiel: I walk to school every day."},
+  {"round":1,"type":"Signalwörter","question":"Welche Zeitangabe zeigt, dass etwas regelmäßig passiert?","options":["right now","every Monday","yesterday"],"correct":1,"feedback":"Every Monday heißt „jeden Montag“. Die Handlung wiederholt sich."},
+  {"round":1,"type":"Lückensatz","question":"Setze „play“ richtig ein.","sentence":"Lena ___ football after school.","options":["playing","play","plays"],"correct":2,"feedback":"Lena ist she. Im bejahten Present Simple bekommt play hier ein -s: plays."},
+  {"round":1,"type":"Verneinung","question":"Ergänze die Verneinung zu „We like milk.“","sentence":"We ___ like milk.","options":["doesn’t","don’t","isn’t"],"correct":1,"feedback":"Bei we verwendest du don’t. Danach steht die Grundform like."},
+  {"round":1,"type":"Fragebildung","question":"Ergänze die Frage.","sentence":"___ you walk to school?","options":["Do","Does","Is"],"correct":0,"feedback":"Bei you beginnt die Ja/Nein-Frage mit Do. Danach kommen you und die Grundform walk."},
+  {"round":2,"type":"Verwendung","question":"Welcher Satz nennt einen allgemeinen Fakt?","options":["It is raining now.","It rained yesterday.","The sun rises in the east."],"correct":2,"optionLang":"en","feedback":"Die Sonne geht im Osten auf. Für allgemeine Fakten verwenden wir das Present Simple."},
+  {"round":2,"type":"Signalwörter","question":"Welche Zeitangabe zeigt die Gewohnheit?","sentence":"I usually take the tram to school.","options":["usually","take","to school"],"correct":0,"feedback":"Usually heißt „normalerweise“. Es sagt uns, wie oft etwas passiert."},
+  {"round":2,"type":"Lückensatz","question":"Setze „watch“ richtig ein.","sentence":"Amir ___ TV on Fridays.","options":["watch","watches","watchs"],"correct":1,"feedback":"Amir ist he. In der dritten Person Singular wird watch zu watches. Auf -ch folgt hier -es."},
+  {"round":2,"type":"Verneinung","question":"Wie verneinst du „Mia likes carrots.“?","options":["Mia don’t like carrots.","Mia doesn’t likes carrots.","Mia doesn’t like carrots."],"correct":2,"optionLang":"en","feedback":"Mia ist she, also brauchst du doesn’t. Danach steht like in der Grundform."},
+  {"round":2,"type":"Fragebildung","question":"Welche Frage passt zur Antwort?","sentence":"Yes, he does.","options":["Do Ben play tennis?","Does Ben play tennis?","Does Ben plays tennis?"],"correct":1,"optionLang":"en","feedback":"Ben ist he. Die Frage beginnt mit Does, danach steht das Verb play in der Grundform."},
+  {"round":3,"type":"Verwendung","question":"Welcher Satz beschreibt eine Gewohnheit, obwohl er kein Signalwort enthält?","options":["I feed our cat.","I am feeding our cat now.","I fed our cat yesterday."],"correct":0,"optionLang":"en","feedback":"I feed steht im Present Simple und kann eine Gewohnheit beschreiben. Der Satz kommt ohne Zeitangabe aus."},
+  {"round":3,"type":"Signalwörter","question":"In welchem Satz steht „always“ an der üblichen Stelle?","options":["Max plays always football.","Max football always plays.","Max always plays football."],"correct":2,"optionLang":"en","feedback":"Always bedeutet „immer“ und steht normalerweise vor dem Hauptverb plays."},
+  {"round":3,"type":"Lückensatz","question":"Setze „study“ richtig ein.","sentence":"My sister ___ English every day.","options":["study","studys","studies"],"correct":2,"feedback":"My sister ist she. Bei study steht vor dem y ein Mitlaut. Für she wird aus dem -y ein -ies: studies."},
+  {"round":3,"type":"Verneinung","question":"Wie verneinst du „Lena has lunch at school.“?","options":["Lena doesn’t have lunch at school.","Lena doesn’t has lunch at school.","Lena don’t have lunch at school."],"correct":0,"optionLang":"en","feedback":"Bei Lena verwendest du doesn’t. Die Grundform von has lautet have."},
+  {"round":3,"type":"Fragebildung","question":"Welche Frage passt zur Antwort?","sentence":"Lena goes to school by bus.","options":["How does Lena goes to school?","How does Lena go to school?","How do Lena go to school?"],"correct":1,"optionLang":"en","feedback":"How fragt nach dem Wie. Danach folgen does, Lena und die Grundform go."}
+]
+</script>
+<script>
+'use strict';
+
+const questions = JSON.parse(document.getElementById('question-data').textContent);
+const rounds = ['Warm-up', 'Hauptrunde', 'Finale'];
+const elements = Object.fromEntries([
+  'play', 'finish', 'finish-title', 'round', 'question', 'sentence', 'recap',
+  'solution', 'explanation', 'hint', 'action', 'position', 'progress', 'progress-label',
+  'sound', 'theme'
+].map(id => [id, document.getElementById(id)]));
+const fields = [...document.querySelectorAll('.answer')].map(card => ({
+  card,
+  option: card.querySelector('.option'),
+  result: card.querySelector('.result')
+}));
+const board = document.querySelector('.board');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const theme = document.documentElement.dataset;
+const canvas = document.getElementById('sparks');
+const graphics = canvas.getContext('2d');
+const particles = Array.from({ length: 150 }, () => ({ life: 0 }));
+const palettes = {
+  standard: ['#facc15', '#16a34a', '#ec4899', '#f97316', '#9333ea', '#2563eb'],
+  psychedelic: ['#ff00ff', '#00ff41', '#ffff00', '#00ffff', '#ff6600', '#bf00ff']
+};
+
+let index = 0;
+let phase = 'question';
+let soundEnabled = true;
+let audio;
+let frame = 0;
+let lastFrame = 0;
+
+function updateProgress(count) {
+  elements.progress.max = questions.length;
+  elements.progress.value = count;
+  elements['progress-label'].textContent = count + ' von ' + questions.length + ' aufgelöst';
+}
+
+function showQuestion(moveFocus = false) {
+  const item = questions[index];
+  phase = 'question';
+  elements.play.hidden = false;
+  elements.finish.hidden = true;
+  board.setAttribute('aria-labelledby', 'question');
+  elements.round.textContent = rounds[item.round - 1] + ' · ' + item.type;
+  elements.question.textContent = item.question;
+  elements.sentence.hidden = !item.sentence;
+  elements.sentence.textContent = item.sentence || '';
+  elements.position.textContent = 'Frage ' + (index + 1) + ' / ' + questions.length;
+  elements.recap.hidden = true;
+  elements.hint.hidden = false;
+  elements.action.textContent = 'Auflösen';
+  fields.forEach(({ card, option, result }, field) => {
+    card.classList.remove('correct', 'incorrect');
+    option.textContent = item.options[field];
+    option.lang = item.optionLang || (item.type === 'Verwendung' ? 'de-AT' : 'en');
+    result.textContent = '';
+  });
+  updateProgress(index);
+  if (moveFocus) elements.question.focus({ preventScroll: true });
+}
+
+function reveal() {
+  const item = questions[index];
+  phase = 'revealed';
+  fields.forEach(({ card, result }, field) => {
+    const correct = field === item.correct;
+    card.classList.add(correct ? 'correct' : 'incorrect');
+    result.textContent = correct ? '✓' : '';
+  });
+  elements.solution.textContent = 'Richtig ist Feld ' + (item.correct + 1) + '!';
+  elements.explanation.textContent = item.feedback;
+  elements.recap.hidden = false;
+  elements.hint.hidden = true;
+  elements.action.textContent = index === questions.length - 1 ? 'Zum Abschluss' : 'Nächste Frage';
+  updateProgress(index + 1);
+  burst(fields[item.correct].card, 40);
+  playNotes([523, 659, 784]);
+}
+
+function advance() {
+  const previousRound = questions[index].round;
+  clearSparks();
+  index += 1;
+  if (index === questions.length) {
+    phase = 'finished';
+    elements.play.hidden = true;
+    elements.finish.hidden = false;
+    elements.finish.querySelector('p').textContent = 'Ihr habt alle ' + questions.length + ' Fragen zum Present Simple aufgelöst.';
+    board.setAttribute('aria-labelledby', 'finish-title');
+    elements.hint.hidden = true;
+    elements.action.textContent = 'Nochmal spielen';
+    elements.position.textContent = 'Quiz beendet';
+    elements['finish-title'].focus({ preventScroll: true });
+    burst(elements['finish-title'], 48);
+    playNotes([523, 587, 659, 784, 1047]);
+    return;
+  }
+  showQuestion(true);
+  if (questions[index].round !== previousRound) {
+    if (!motion.matches) {
+      elements.round.animate([
+        { transform: 'scale(.94)' },
+        { transform: 'scale(1.05)', textShadow: '0 0 12px var(--accent)' },
+        { transform: 'none' }
+      ], { duration: 450, easing: 'cubic-bezier(.34, 1.56, .64, 1)' });
+    }
+    burst(elements.round, 26);
+    playNotes([523, 587, 659, 784, 1047]);
+  }
+}
+
+function playNotes(notes) {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!soundEnabled || !Audio) return;
+  try {
+    audio ??= new Audio();
+    if (audio.state === 'suspended') audio.resume().catch(() => {});
+    notes.forEach((note, step) => {
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+      const start = audio.currentTime + step * .078;
+      oscillator.type = theme.theme === 'psychedelic' ? 'triangle' : 'sine';
+      oscillator.frequency.value = note;
+      gain.gain.setValueAtTime(.001, start);
+      gain.gain.exponentialRampToValueAtTime(.15, start + .012);
+      gain.gain.exponentialRampToValueAtTime(.001, start + .15);
+      oscillator.connect(gain).connect(audio.destination);
+      oscillator.start(start);
+      oscillator.stop(start + .15);
+      oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
+    });
+  } catch {
+    // Die Auflösung funktioniert auch ohne Audiogerät.
+  }
+}
+
+function sizeCanvas() {
+  if (!graphics) return;
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(window.innerWidth * ratio);
+  canvas.height = Math.round(window.innerHeight * ratio);
+  graphics.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+
+function clearSparks() {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  particles.forEach(particle => { particle.life = 0; });
+  graphics?.clearRect(0, 0, innerWidth, innerHeight);
+}
+
+function burst(origin, count) {
+  if (motion.matches || !graphics) return;
+  const bounds = origin.getBoundingClientRect();
+  const colors = palettes[theme.theme];
+  let spawned = 0;
+  for (const particle of particles) {
+    if (spawned === count) break;
+    if (particle.life > 0) continue;
+    const angle = -Math.PI * (.10 + Math.random() * .80);
+    const speed = 140 + Math.random() * 300;
+    particle.x = bounds.left + bounds.width * (.3 + Math.random() * .4);
+    particle.y = bounds.top + bounds.height * .45;
+    particle.vx = Math.cos(angle) * speed;
+    particle.vy = Math.sin(angle) * speed;
+    particle.rotation = Math.random() * Math.PI;
+    particle.spin = (Math.random() - .5) * 10;
+    particle.life = 1 + Math.random();
+    particle.color = colors[spawned % colors.length];
+    particle.size = 3 + Math.random() * 5;
+    particle.spark = spawned % 3 !== 0;
+    spawned += 1;
+  }
+  if (!frame) {
+    lastFrame = performance.now();
+    frame = requestAnimationFrame(drawSparks);
+  }
+}
+
+function drawSparks(now) {
+  const dt = Math.min((now - lastFrame) / 1000, .05);
+  lastFrame = now;
+  let active = false;
+  graphics.clearRect(0, 0, innerWidth, innerHeight);
+  for (const particle of particles) {
+    if (particle.life <= 0) continue;
+    particle.life -= dt;
+    if (particle.life <= 0) continue;
+    active = true;
+    particle.vy += 780 * dt;
+    particle.x += particle.vx * dt;
+    particle.y += particle.vy * dt;
+    particle.rotation += particle.spin * dt;
+    graphics.save();
+    graphics.translate(particle.x, particle.y);
+    graphics.rotate(particle.spark ? Math.atan2(particle.vy, particle.vx) : particle.rotation);
+    graphics.globalAlpha = Math.min(particle.life * 2, 1);
+    graphics.fillStyle = particle.color;
+    if (particle.spark) {
+      graphics.shadowColor = particle.color;
+      graphics.shadowBlur = 8;
+      graphics.fillRect(-particle.size * 2, -1.5, particle.size * 2.6, 3);
+      graphics.fillStyle = theme.theme === 'psychedelic' ? '#ffff00' : '#fff3b3';
+      graphics.fillRect(0, -1, particle.size * .6, 2);
+    } else {
+      graphics.fillRect(-particle.size / 2, -particle.size / 2, particle.size, particle.size * .65);
+    }
+    graphics.restore();
+  }
+  frame = active ? requestAnimationFrame(drawSparks) : 0;
+}
+
+elements.action.addEventListener('click', event => {
+  if (event.detail > 1) return;
+  if (phase === 'question') {
+    reveal();
+  } else if (phase === 'revealed') {
+    advance();
+  } else {
+    clearSparks();
+    index = 0;
+    showQuestion(true);
+  }
+});
+elements.theme.addEventListener('click', () => {
+  const turnOn = theme.theme === 'standard';
+  theme.theme = turnOn ? 'psychedelic' : 'standard';
+  elements.theme.setAttribute('aria-pressed', String(turnOn));
+});
+elements.sound.addEventListener('click', () => {
+  soundEnabled = !soundEnabled;
+  elements.sound.setAttribute('aria-pressed', String(soundEnabled));
+  elements.sound.textContent = soundEnabled ? '🔊' : '🔇';
+  if (soundEnabled) playNotes([800]);
+});
+window.addEventListener('resize', sizeCanvas);
+motion.addEventListener('change', () => {
+  if (motion.matches) clearSparks();
+});
+
+sizeCanvas();
+showQuestion();
+</script>
+<!-- lernspiele:stats-start -->
+<script>
+(function () {
+  var h = location.hostname;
+  if (location.protocol === "file:" || h === "localhost" || h === "127.0.0.1") return;
+  var CODE = "spor-tler";
+  var GAME = "1-2-oder-3";
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://" + CODE + ".goatcounter.com/count");
+  document.head.appendChild(s);
+  // Spielzeit: sichtbare Sekunden zählen, bei Meilensteinen je 1 Event senden.
+  var MEILENSTEINE = [1, 3, 5, 10, 15, 20]; // Minuten
+  var sichtbar = 0, gesendet = 0;
+  setInterval(function () {
+    if (document.visibilityState !== "visible") return;
+    sichtbar += 10;
+    while (gesendet < MEILENSTEINE.length && sichtbar >= MEILENSTEINE[gesendet] * 60) {
+      var min = MEILENSTEINE[gesendet++];
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({
+          path: "zeit/" + GAME + "/" + min + "min",
+          title: "Spielzeit " + GAME + ": " + min + " min",
+          event: true
+        });
+      }
+    }
+  }, 10000);
+})();
+</script>
+<!-- lernspiele:stats-end -->
+</body>
+</html>
