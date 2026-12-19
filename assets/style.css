@@ -143,6 +143,14 @@ body {
 }
 #search:focus { border-color: var(--brass); }
 
+.school-filters {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 24px;
+}
+@media (max-width: 860px) {
+  .school-filters { grid-template-columns: 1fr; }
+}
 .filter-group { margin-bottom: 16px; }
 .filter-group h3 {
   font-size: 0.78rem;
@@ -167,7 +175,7 @@ body {
 .chip.active {
   background: var(--brass);
   border-color: var(--brass);
-  color: #fff;
+  color: var(--forest);
   font-weight: 600;
 }
 

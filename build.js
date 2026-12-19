@@ -120,6 +120,8 @@ for (const datei of dateien) {
 
   const eintrag = { datei: "spiele/" + datei };
   for (const feld of FELDER) eintrag[feld] = readMeta(html, feld);
+  const kategorie = readMeta(html, "kategorie");
+  if (kategorie) eintrag.kategorie = kategorie;
 
   if (!eintrag.titel) {
     eintrag.titel = datei.replace(/\.html$/i, "");
@@ -150,6 +152,12 @@ const chip = (gruppe, wert) =>
 
 const themenChips = themen.map((t) => chip("thema", t)).join("\n        ");
 const stufenChips = stufen.map((s) => chip("stufe", s)).join("\n        ");
+const kategorienChips = [...new Set(spiele.map(s => s.kategorie).filter(Boolean))]
+  .sort().map(k => chip("kategorie", k)).join("\n        ");
+// Unterthemen wie Englisch (Grammatik) im gemeinsamen Fach anzeigen.
+const fachName = fach => fach.split(" (")[0];
+const fachChips = [...new Set(spiele.map(s => fachName(s.fach)).filter(Boolean))]
+  .sort().map(f => chip("fach", f)).join("\n        ");
 
 const indexHtml = `<!DOCTYPE html>
 <html lang="de">
@@ -165,7 +173,7 @@ const indexHtml = `<!DOCTYPE html>
     <div class="header-inner">
       <p class="kicker">Spielerisch lernen</p>
       <h1>Lernspiele</h1>
-      <p class="lead">Interaktive Übungen für die Klasse und für daheim — wähle Thema oder Schulstufe.</p>
+      <p class="lead">Interaktive Übungen für die Klasse und für daheim.</p>
     </div>
     <span class="board-track" aria-hidden="true"></span>
   </header>
@@ -174,18 +182,34 @@ const indexHtml = `<!DOCTYPE html>
     <div class="search-wrap">
       <input id="search" type="search" placeholder="🔍  Spiel suchen (Titel, Thema, Fach)…" autocomplete="off">
     </div>
+    <div class="school-filters">
+      <div class="filter-group">
+        <h3>Kategorie</h3>
+        <div class="chips" id="filter-kategorie">
+          <button class="chip active" data-group="kategorie" data-value="">Alle</button>
+          ${kategorienChips}
+        </div>
+      </div>
+      <div class="filter-group">
+        <h3>Schulstufe</h3>
+        <div class="chips" id="filter-stufe">
+          <button class="chip active" data-group="stufe" data-value="">Alle</button>
+          ${stufenChips}
+        </div>
+      </div>
+      <div class="filter-group">
+        <h3>Fach</h3>
+        <div class="chips" id="filter-fach">
+          <button class="chip active" data-group="fach" data-value="">Alle</button>
+          ${fachChips}
+        </div>
+      </div>
+    </div>
     <div class="filter-group">
       <h3>Thema</h3>
       <div class="chips" id="filter-thema">
         <button class="chip active" data-group="thema" data-value="">Alle</button>
         ${themenChips}
-      </div>
-    </div>
-    <div class="filter-group">
-      <h3>Schulstufe</h3>
-      <div class="chips" id="filter-stufe">
-        <button class="chip active" data-group="stufe" data-value="">Alle</button>
-        ${stufenChips}
       </div>
     </div>
     <div class="filter-group" id="sort-group" hidden>
@@ -213,16 +237,18 @@ const indexHtml = `<!DOCTYPE html>
   <script>
     const SPIELE = ${JSON.stringify(spiele)};
     const GOATCOUNTER_CODE = ${JSON.stringify(GOATCOUNTER_CODE)};
-    const state = { thema: "", stufe: "", q: "", sort: "" };
+    const state = { kategorie: "", stufe: "", fach: "", thema: "", q: "", sort: "" };
+    const fachName = ${fachName.toString()};
     const grid = document.getElementById("grid");
     const empty = document.getElementById("empty");
     const count = document.getElementById("count");
 
     function card(s) {
       const badges = [];
-      if (s.thema) badges.push('<span class="badge thema">' + esc(s.thema) + '</span>');
+      if (s.kategorie) badges.push('<span class="badge stufe">' + esc(s.kategorie) + '</span>');
       if (s.stufe) s.stufe.split(",").forEach(st => badges.push('<span class="badge stufe">' + esc(st.trim()) + '</span>'));
       if (s.fach)  badges.push('<span class="badge fach">' + esc(s.fach) + '</span>');
+      if (s.thema) badges.push('<span class="badge thema">' + esc(s.thema) + '</span>');
       if (s.klicks >= 10) badges.push('<span class="badge hot">🔥 ' + s.klicks.toLocaleString("de-AT") + '× gespielt</span>');
       return '<a class="card" href="' + esc(s.datei) + '" target="_blank" rel="noopener">' +
         '<div class="badges">' + badges.join("") + '</div>' +
@@ -235,11 +261,22 @@ const indexHtml = `<!DOCTYPE html>
     }
     function render() {
       const q = state.q.toLowerCase();
-      const list = SPIELE.filter(s =>
-        (!state.thema || s.thema === state.thema) &&
-        (!state.stufe || (s.stufe || "").split(",").map(x => x.trim()).includes(state.stufe)) &&
-        (!q || (s.titel + " " + s.thema + " " + s.fach + " " + s.beschreibung).toLowerCase().includes(q))
+      let list = SPIELE.slice();
+      for (const group of ["kategorie", "stufe", "fach", "thema"]) {
+        const values = s => group === "fach" ? [fachName(s.fach)] :
+          group === "stufe" ? s.stufe.split(",").map(v => v.trim()) : [s[group]];
+        const available = new Set(list.flatMap(values));
+        if (!available.has(state[group])) state[group] = "";
+        document.querySelectorAll('#filter-' + group + ' .chip').forEach(btn => {
+          btn.hidden = !!btn.dataset.value && !available.has(btn.dataset.value);
+          btn.classList.toggle("active", btn.dataset.value === state[group]);
+        });
+        if (state[group]) list = list.filter(s => values(s).includes(state[group]));
+      }
+      if (q) list = list.filter(s =>
+        [s.titel, s.thema, s.kategorie, s.stufe, s.fach, s.beschreibung].join(" ").toLowerCase().includes(q)
       );
+      document.getElementById("top-games").hidden = !document.getElementById("top-list").childElementCount || list.length !== SPIELE.length;
       if (state.sort === "beliebt") list.sort((a, b) => (b.klicks || 0) - (a.klicks || 0));
       grid.innerHTML = list.map(card).join("");
       empty.hidden = list.length > 0;
@@ -257,6 +294,8 @@ const indexHtml = `<!DOCTYPE html>
     document.getElementById("search").addEventListener("input", e => {
       state.q = e.target.value; render();
     });
+    const params = new URLSearchParams(location.search);
+    for (const group of ["kategorie", "stufe", "fach", "thema"]) state[group] = params.get(group) || "";
     render();
 
     // ---- Rangliste: Klickzahlen von GoatCounter laden --------------------

@@ -270,5 +270,14 @@
     "stufe": "7. Schulstufe",
     "fach": "Englisch (Grammatik)",
     "beschreibung": "3D-Hindernisrennen durch sechs Welten gegen acht Wackel-Gegner: Present und Past Simple, Past Progressive, Time Linkers und Comparison – mit fünf Grammatik-Minispielen an den Checkpoints. Standard und AHS."
+  },
+  {
+    "datei": "spiele/zahlenfuchs.html",
+    "titel": "Zahlenfuchs",
+    "thema": "Zahlenraum 10",
+    "stufe": "1. Klasse",
+    "fach": "Mathematik",
+    "beschreibung": "Erkenne Mengen auf einen Blick, zerlege Zahlen und löse Rechengeschichten. Fünf Übungen mit Zehnerfeld und Vorlesefunktion.",
+    "kategorie": "Volksschule"
   }
 ]
