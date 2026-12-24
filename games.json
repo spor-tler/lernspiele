@@ -16,6 +16,14 @@
     "beschreibung": "Verwandle Sätze zwischen Aktiv und Passiv und rette den Tag."
   },
   {
+    "datei": "spiele/air-alp-race.html",
+    "titel": "Air Alp Race",
+    "thema": "Conditionals (If-Sätze)",
+    "stufe": "7. Schulstufe",
+    "fach": "Englisch (Grammatik)",
+    "beschreibung": "3D-Flugrennen gegen die Uhr durch die Alpen. Nach jedem Rennen gibt es acht Fragen zu Conditional 1 und 2, und mit den Punkten baust du dein Flugzeug aus. Standard und AHS."
+  },
+  {
     "datei": "spiele/alpen-turbo.html",
     "titel": "Alpen Turbo",
     "thema": "Possessives",
@@ -283,10 +291,10 @@
   {
     "datei": "spiele/zahlenfuchs.html",
     "titel": "Zahlenfuchs",
-    "thema": "Zahlenraum 10",
+    "thema": "Zahlenraum 10 und 20",
     "stufe": "1. Klasse",
     "fach": "Mathematik",
-    "beschreibung": "Erkenne Mengen auf einen Blick, zerlege Zahlen und löse Rechengeschichten. Fünf Übungen mit Zehnerfeld und Vorlesefunktion.",
+    "beschreibung": "Erkenne Mengen, zerlege Zahlen und rechne mit dem Eierkarton über die 10. Sechs Übungen mit Vorlesefunktion und Tagestraining.",
     "kategorie": "Volksschule"
   }
 ]
